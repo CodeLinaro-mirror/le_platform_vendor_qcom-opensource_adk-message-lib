@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.led;
+
+message IndicateDirectionPattern {
+    optional int32 pattern = 1;
+    optional int32 direction = 2;
+}
+

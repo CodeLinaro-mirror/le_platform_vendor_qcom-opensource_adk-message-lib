@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message WifiMlanStartSlave {
+            optional string ssid = 1;
+            optional string password = 2;
+	}
+   

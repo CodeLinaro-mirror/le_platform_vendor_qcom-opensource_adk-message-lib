@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtDisabled {
+            required string status = 1; ///success or failed
+	}
+   

@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package adk.msg.voiceui;
+
+message IncZigbeeThermostatTemp {
+        optional int32 step = 1;
+  }
+

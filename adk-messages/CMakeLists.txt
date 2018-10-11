@@ -1,0 +1,51 @@
+cmake_minimum_required (VERSION 3.1)
+
+project(adk-messages VERSION 0.1)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wl,--no-as-needed -lpthread")
+include(GNUInstallDirs)
+
+include(FindProtobuf)
+
+find_package(PkgConfig REQUIRED)
+find_package(Threads REQUIRED)
+find_package(Protobuf REQUIRED)
+
+
+execute_process(
+  COMMAND ${PROJECT_SOURCE_DIR}/process_proto.sh ${PROJECT_SOURCE_DIR}/adk_message ${PROJECT_SOURCE_DIR}/messages
+  COMMENT "Processing .proto files"
+  )
+
+add_library(
+  adk-messages SHARED
+   ${PROJECT_SOURCE_DIR}/messages/messages.cc
+)
+
+target_include_directories(
+  adk-messages PUBLIC
+   ${PROJECT_SOURCE_DIR}/messages
+  )
+
+install(
+  DIRECTORY messages
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/adk/
+  FILES_MATCHING PATTERN "*.h"
+)
+
+install(
+  TARGETS adk-messages
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
+
+configure_file(
+  adk-messages.pc.in
+  adk-messages.pc
+  @ONLY
+)
+install(
+  FILES ${CMAKE_CURRENT_BINARY_DIR}/adk-messages.pc
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
+)

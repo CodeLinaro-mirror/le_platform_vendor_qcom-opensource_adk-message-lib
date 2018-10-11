@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtGetState {
+        optional bool set = 1;
+	}
+   

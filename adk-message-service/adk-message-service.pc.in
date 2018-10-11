@@ -1,0 +1,9 @@
+Name: adk-message-service
+Description: QTI ADK Message Service Library
+Version: @PROJECT_VERSION@
+
+prefix=@CMAKE_INSTALL_PREFIX@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+Libs: -L${libdir} -ladk-message-service -ladk-messages -ladk-ipc -lprotobuf
+Cflags: -I${includedir}

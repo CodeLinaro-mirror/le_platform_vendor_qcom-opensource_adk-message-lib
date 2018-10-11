@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package adk.msg.voiceui;
+
+message SetModularClientProps {
+    optional string path = 1;
+    optional string language = 2;
+    optional string asr = 3;
+    optional string nlu = 4;
+    optional string tts = 5;
+  }
+

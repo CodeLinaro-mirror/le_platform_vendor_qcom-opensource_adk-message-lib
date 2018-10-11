@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtConnect {
+            required string address = 1; /// BT address
+	}
+   

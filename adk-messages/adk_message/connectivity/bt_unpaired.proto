@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtUnpaired {
+            optional string address = 1;
+            optional string name = 2;
+	}
+   

@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package adk.msg.led;
+
+message StartPattern {
+    required int32 Pattern = 1;
+}
+

@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.voiceui;
+
+message Event {
+optional bool set =1;
+
+  }
+

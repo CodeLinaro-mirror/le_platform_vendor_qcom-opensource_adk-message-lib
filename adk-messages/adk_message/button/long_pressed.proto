@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package adk.msg.button;
+
+message LongPressed {
+    required string button = 1;
+	}
+   

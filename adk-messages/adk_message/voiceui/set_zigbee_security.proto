@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.voiceui;
+
+message SetZigbeeSecurity {
+    optional string target = 1;
+    optional string state = 2;
+  }
+

@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+
+/**
+ * WifiEnable message
+ */
+message WifiEnable {
+            optional bool set = 1; /// optional filed 'set' to initialize the message
+	}
+   

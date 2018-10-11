@@ -1,0 +1,140 @@
+syntax = "proto2";
+
+package adk.msg;
+
+import "messages.import.proto";
+
+message AdkMessage {
+  oneof adk_msg {
+    // connectivity wifi group messages
+    adk.msg.connectivity.WifiEnable connectivity_wifi_enable = 1;
+    adk.msg.connectivity.WifiEnabled connectivity_wifi_enabled = 2;
+    adk.msg.connectivity.WifiDisable connectivity_wifi_disable = 3;
+    adk.msg.connectivity.WifiDisabled connectivity_wifi_disabled = 4;
+    adk.msg.connectivity.WifiOnboard connectivity_wifi_onboard = 5;
+    adk.msg.connectivity.WifiScan connectivity_wifi_scan = 6;
+    adk.msg.connectivity.WifiScanResults connectivity_wifi_scanresults = 7;
+    adk.msg.connectivity.WifiConnect connectivity_wifi_connect = 8;
+    adk.msg.connectivity.WifiConnected connectivity_wifi_connected = 9;
+    adk.msg.connectivity.WifiCompleteOnboarding connectivity_wifi_completeonboarding = 10;
+    adk.msg.connectivity.WifiOnboarded connectivity_wifi_onboarded = 11;
+    adk.msg.connectivity.WifiMlanOnboardingStart connectivity_wifi_mlanonboardingstart = 12;
+    adk.msg.connectivity.WifiMlanOnboardingStarted connectivity_wifi_mlanonboardingstarted = 13;
+    adk.msg.connectivity.WifiMlanOnboardingStopped connectivity_wifi_mlanonboardingstopped = 14;
+    adk.msg.connectivity.WifiMlanOnboardingStatus connectivity_wifi_mlanonboardingstatus = 15;
+    adk.msg.connectivity.WifiMlanStartLead connectivity_wifi_mlanstartlead = 16;
+    adk.msg.connectivity.WifiMlanLeadStarted connectivity_wifi_mlanleadstarted = 17;
+    adk.msg.connectivity.WifiMlanGetCredentials connectivity_wifi_mlangetcredentials = 19;
+    adk.msg.connectivity.WifiMlanAPGetCredentialsStatus connectivity_wifi_mlanapgetcredentialsstatus = 20;
+    adk.msg.connectivity.WifiMlanStartSlave connectivity_wifi_mlanstartslave = 21;
+    adk.msg.connectivity.WifiMlanSlaveStarted connectivity_wifi_mlanslavestarted = 22;
+    adk.msg.connectivity.WifiOnboarding connectivity_wifi_onboarding = 23;
+    adk.msg.connectivity.WifiMlanOnboardingStop connectivity_wifi_mlanonboardingstop = 24;
+    adk.msg.connectivity.WifiMlanStop connectivity_wifi_mlanstop = 25;
+    adk.msg.connectivity.WifiMlanStopped connectivity_wifi_mlanstopped = 26;
+
+    // connectivity bt group messages
+    adk.msg.connectivity.BtEnable connectivity_bt_enable = 100;
+    adk.msg.connectivity.BtEnabled connectivity_bt_enabled = 101;
+    adk.msg.connectivity.BtDisable connectivity_bt_disable = 102;
+    adk.msg.connectivity.BtDisabled connectivity_bt_disabled = 103;
+    adk.msg.connectivity.BtState connectivity_bt_state = 104;
+    adk.msg.connectivity.BtScanStart connectivity_bt_scanstart = 105;
+    adk.msg.connectivity.BtScanStop connectivity_bt_scanstop = 106;
+    adk.msg.connectivity.BtScanStopped connectivity_bt_scanstopped = 107;
+    adk.msg.connectivity.BtScanResult connectivity_bt_scanresult = 108;
+    adk.msg.connectivity.BtPair connectivity_bt_pair = 109;
+    adk.msg.connectivity.BtPaired connectivity_bt_paired = 110;
+    adk.msg.connectivity.BtPairList connectivity_bt_pairlist = 111;
+    adk.msg.connectivity.BtConnect connectivity_bt_connect = 112;
+    adk.msg.connectivity.BtConnected connectivity_bt_connected = 113;
+    adk.msg.connectivity.BtDisconnect connectivity_bt_disconnect = 114;
+    adk.msg.connectivity.BtDisconnected connectivity_bt_disconnected = 115;
+    adk.msg.connectivity.BtClearPairedList connectivity_bt_clearpairedlist = 116;
+    adk.msg.connectivity.BtClearPairedListStatus connectivity_bt_clearpairedliststatus = 117;
+    adk.msg.connectivity.BtUnpair connectivity_bt_unpair = 118;
+    adk.msg.connectivity.BtUnpaired connectivity_bt_unpaired = 119;
+    adk.msg.connectivity.BtSetDiscoverable connectivity_bt_setdiscoverable = 120;
+    adk.msg.connectivity.BtDiscoverable connectivity_bt_discoverable = 121;
+    adk.msg.connectivity.BtGetPairedList connectivity_bt_getpairedlist = 122;
+    adk.msg.connectivity.BtGetState connectivity_bt_getstate = 123;
+    adk.msg.connectivity.BtErrorResponse connectivity_bt_errorresponse = 124;
+    adk.msg.connectivity.BtExitDiscoverable connectivity_bt_exitdiscoverable = 125;
+
+    // led group messages
+    adk.msg.led.StartPattern led_start_pattern = 200;
+    adk.msg.led.StopPattern led_stop_pattern = 201;
+    adk.msg.led.IndicateDirectionPattern led_indicate_direction_pattern = 202;
+    adk.msg.led.IndicatePercentPattern led_indicate_percent_pattern = 203;
+
+    // button group messages
+    adk.msg.button.Pressed button_pressed = 400;
+    adk.msg.button.LongPressed button_long_pressed = 401;
+    adk.msg.button.VeryLongPressed button_very_long_pressed = 402;
+    adk.ipc.msg.button.Released button_released = 403;
+
+    // audio group messages
+    adk.msg.audio.VolumeUp audio_volume_up = 600;
+    adk.msg.audio.VolumeDown audio_volume_down = 601;
+    adk.msg.audio.VolumeSet audio_volume_set = 602;
+    adk.msg.audio.MuteToggle audio_mute_toggle = 603;
+    adk.msg.audio.MuteSet audio_mute_set = 604;
+    adk.msg.audio.VolumeUpdated audio_volume_updated = 605;
+    adk.msg.audio.MuteUpdated audio_mute_updated = 606;
+    adk.msg.audio.SourceChanged audio_source_changed = 607;
+    adk.msg.audio.SourceSelect audio_source_select = 608;
+    adk.msg.audio.TrackStop audio_track_stop = 609;
+    adk.msg.audio.TrackPlayPauseToggle audio_track_play_pause_toggle = 610;
+    adk.msg.audio.TrackPause audio_track_pause = 611;
+    adk.msg.audio.TrackPlay audio_track_play = 612;
+    adk.msg.audio.TrackPrevious audio_track_previous = 613;
+    adk.msg.audio.TrackNext audio_track_next = 614;
+    adk.msg.audio.PlayerStatusUpdate audio_player_status_update = 615;
+    adk.msg.audio.PromptPlay audio_prompt_play = 616;
+    adk.msg.audio.PlayerUpdated audio_player_updated = 617;
+    adk.msg.audio.PlayerMetadataUpdated audio_player_metadata_updated = 618;
+
+    // allplay group messages
+    adk.msg.allplay.Play allplay_play = 800;
+    adk.msg.allplay.Pause allplay_pause = 801;
+    adk.msg.allplay.Next allplay_next= 802;
+    adk.msg.allplay.PlayStateChanged allplay_play_state_changed = 803;
+    adk.msg.allplay.Previous allplay_previous = 804;
+    adk.msg.allplay.ToggleRepeat allplay_toggle_repeat = 805;
+    adk.msg.allplay.ToggleShuffle allplay_toggle_shuffle = 806;
+
+    // Voice ui group messages
+    adk.msg.voiceui.AuthenticateAvs voiceui_authenticate_avs = 1000;
+    adk.msg.voiceui.AvsOnboardingError voiceui_avs_onboarding_error = 1001;
+    adk.msg.voiceui.DatabaseUpdated voiceui_database_updated = 1002;
+    adk.msg.voiceui.Status voiceui_status = 1003;
+    adk.msg.voiceui.SetDefaultClient voiceui_set_default_client = 1004;
+    adk.msg.voiceui.SetAvsLocale voiceui_set_avs_locale = 1005;
+    adk.msg.voiceui.StartOnboarding voiceui_start_onboarding = 1006;
+    adk.msg.voiceui.TapQcasr voiceui_tap_qcasr = 1007;
+    adk.msg.voiceui.SetModularClientProps voiceui_set_modular_client_props = 1008;
+    adk.msg.voiceui.TapAvs voiceui_tap_avs = 1009;
+    adk.msg.voiceui.StatusSpeaking voiceui_status_speaking = 1010;
+    adk.msg.voiceui.StatusListening voiceui_status_listening = 1011;
+    adk.msg.voiceui.StatusIdle voiceui_status_idle = 1012;
+    adk.msg.voiceui.SetZigbeeThermostat voiceui_set_zigbee_thermostat = 1013;
+    adk.msg.voiceui.SetZigbeeSecurity voiceui_set_zigbee_security = 1014;
+    adk.msg.voiceui.SetZigbeeLightState voiceui_set_zigbee_light_state = 1015;
+    adk.msg.voiceui.SetZigbeeDevice voiceui_set_zigbee_device = 1016;
+    adk.msg.voiceui.Notification voiceui_notification = 1017;
+    adk.msg.voiceui.Message voiceui_message = 1018;
+    adk.msg.voiceui.IncZigbeeThermostatTemp voiceui_inc_zigbee_thermostat_temp = 1019;
+    adk.msg.voiceui.DecZigbeeThermostatTemp voiceui_dec_zigbee_thermostat_temp = 1020;
+    adk.msg.voiceui.Event voiceui_event = 1021;
+
+    // Iotsys group messages
+    adk.msg.iotsys.DeviceFriendlyNameUpdated iotsys_device_friendly_name_updated = 1200;
+    
+    // Display group messages
+    adk.msg.display.Notification display_notification   = 1400;
+    adk.msg.display.DeviceName display_device_name      = 1401;
+
+    // add your new group here
+    // adk.msg. = 1600;
+  }
+}

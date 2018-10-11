@@ -1,0 +1,7 @@
+syntax = "proto2";
+
+package adk.msg.audio;
+
+message PlayerUpdated {
+    optional string name = 1;
+}

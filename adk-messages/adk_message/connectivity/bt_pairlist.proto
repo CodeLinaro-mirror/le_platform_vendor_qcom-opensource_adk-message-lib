@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtPairList {
+        message PairList {
+            optional string address = 1;
+            optional string name = 2;
+	}
+   
+	repeated  PairList bt_pair_list = 1;
+    }  
+   
