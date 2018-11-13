@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message ZigbeeGroupOnOffStateChanged {
+    required string group = 1; // The group name to change the on off state
+	required bool state = 2; // The device state to change. true = on, false = off
+ 	optional string device_type = 4 [default = "universal"]; // The type of device to change
+}

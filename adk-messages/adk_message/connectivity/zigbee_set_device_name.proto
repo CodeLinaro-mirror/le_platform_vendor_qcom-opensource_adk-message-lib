@@ -1,0 +1,8 @@
+syntax = "proto2";
+ 
+package adk.msg.connectivity;
+ 
+message ZigbeeSetDeviceName {
+    required uint64 device_identifier = 1; // the id of the device to set the name for
+    required string name = 2;
+}

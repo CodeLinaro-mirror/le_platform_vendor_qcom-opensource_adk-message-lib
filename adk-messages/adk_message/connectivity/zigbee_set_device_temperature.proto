@@ -1,0 +1,9 @@
+
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message ZigbeeSetDeviceTemperature{
+    required string name = 1; // The group name to change the on off state
+	required int32 temperature = 2; // The change in temperature in 0.01C. This value will be concatenated to an int16.
+}

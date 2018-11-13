@@ -1,0 +1,7 @@
+syntax = "proto2";
+ 
+package adk.msg.connectivity;
+ 
+message ZigbeeGetCoordinatorStatus {
+    optional bool set = 1;
+}

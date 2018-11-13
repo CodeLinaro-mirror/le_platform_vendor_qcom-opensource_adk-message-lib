@@ -60,6 +60,35 @@ message AdkMessage {
     adk.msg.connectivity.BtGetState connectivity_bt_getstate = 123;
     adk.msg.connectivity.BtErrorResponse connectivity_bt_errorresponse = 124;
     adk.msg.connectivity.BtExitDiscoverable connectivity_bt_exitdiscoverable = 125;
+    
+    // connectivity zigbee group messages
+    adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
+    adk.msg.connectivity.ZigbeeEnabled connectivity_zigbee_enabled = 151;
+    adk.msg.connectivity.ZigbeeError connectivity_zigbee_error = 152;
+    adk.msg.connectivity.ZigbeeFormNetwork connectivity_zigbee_form_network = 153;
+    adk.msg.connectivity.ZigbeeGetCoordinatorStatus connectivity_zigbee_get_coordinator_status = 154;
+    adk.msg.connectivity.ZigbeeJoinNetwork connectivity_zigbee_join_network = 155;
+    adk.msg.connectivity.ZigbeeNetworkFormed connectivity_zigbee_network_formed = 156;
+    adk.msg.connectivity.ZigbeeNetworkJoined connectivity_zigbee_network_joined = 157;
+    adk.msg.connectivity.ZigbeeRequestDeviceList connectivity_zigbee_request_device_list = 158;
+    adk.msg.connectivity.ZigbeeSetDeviceName connectivity_zigbee_set_device_name = 159;
+    adk.msg.connectivity.ZigbeeAllowDeviceJoining connectivity_zigbee_allow_device_joining = 160;
+    adk.msg.connectivity.ZigbeeCoordinatorStatus connectivity_zigbee_coordinator_status = 161;
+    adk.msg.connectivity.ZigbeeDeviceJoiningStopped connectivity_zigbee_device_joining_stopped = 162;
+    adk.msg.connectivity.ZigbeeDeviceList connectivity_zigbee_device_list = 163;
+    adk.msg.connectivity.ZigbeeDisable connectivity_zigbee_disable = 164;
+    adk.msg.connectivity.ZigbeeDisabled connectivity_zigbee_disabled = 165;
+    adk.msg.connectivity.ZigbeeSetGroupOnOffState connectivity_zigbee_set_group_on_off_state = 166;    
+    adk.msg.connectivity.ZigbeeSetDeviceOnOffState connectivity_zigbee_set_device_on_off_state = 167;
+    adk.msg.connectivity.ZigbeeSetDeviceTemperature connectivity_zigbee_set_device_temperature = 168;
+    adk.msg.connectivity.ZigbeeDeviceOnOffStateChanged connectivity_zigbee_device_on_off_state_changed = 169;
+    adk.msg.connectivity.ZigbeeDeviceTemperatureChanged connectivity_zigbee_device_temperature_changed = 170;
+    adk.msg.connectivity.ZigbeeGroupOnOffStateChanged connectivity_zigbee_group_on_off_state_changed = 171;
+    adk.msg.connectivity.ZigbeeGetAdapterState connectivity_zigbee_get_adapter_state = 172;
+    adk.msg.connectivity.ZigbeeDeviceTemperatureIncreased connectivity_zigbee_device_temperature_increased = 173;
+    adk.msg.connectivity.ZigbeeDeviceTemperatureDecreased connectivity_zigbee_device_temperature_decreased = 174;
+    adk.msg.connectivity.ZigbeeIncreaseTemperature connectivity_zigbee_increase_temperature = 175;
+    adk.msg.connectivity.ZigbeeDecreaseTemperature connectivity_zigbee_decrease_temperature = 176;
 
     // led group messages
     adk.msg.led.StartPattern led_start_pattern = 200;
