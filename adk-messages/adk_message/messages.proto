@@ -66,6 +66,7 @@ message AdkMessage {
     adk.msg.led.StopPattern led_stop_pattern = 201;
     adk.msg.led.IndicateDirectionPattern led_indicate_direction_pattern = 202;
     adk.msg.led.IndicatePercentPattern led_indicate_percent_pattern = 203;
+    adk.msg.led.ReverseDirectionPattern led_reverse_direction_pattern = 204;
 
     // button group messages
     adk.msg.button.Pressed button_pressed = 400;

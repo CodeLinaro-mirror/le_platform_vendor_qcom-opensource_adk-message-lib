@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.led;
+
+message ReverseDirectionPattern {
+    required int32 pattern = 1;
+    required int32 direction = 2;
+}
+

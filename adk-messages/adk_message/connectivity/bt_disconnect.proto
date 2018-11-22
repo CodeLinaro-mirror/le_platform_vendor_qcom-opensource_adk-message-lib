@@ -3,6 +3,6 @@ syntax = "proto2";
 package adk.msg.connectivity;
 
 message BtDisconnect {
-            required string address = 1;
+            optional string address = 1;
 	}
    

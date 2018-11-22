@@ -3,8 +3,9 @@ syntax = "proto2";
 package adk.msg.connectivity;
 
 message WifiConnect {
-        required string ssid = 1;
-        required string password = 2;
-        required bool homeap = 3;
+        optional string ssid = 1;
+        optional string password = 2;
+        optional bool homeap = 3;
+        optional bool wps = 4;
 	}
    
