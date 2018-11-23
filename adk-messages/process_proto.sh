@@ -296,14 +296,17 @@ cd $PROTO_DIR/..
 rm -rf $HTML_DIR
 mkdir -p $HTML_DOC
 echo -e "\n"
-for group in $group_list
-do
-    echo -e "generating html document for: $group"
-    html=$group".html"
-    input="adk_message/"$group"/*.proto"
-    protoc --plugin=protoc-gen-doc=./protoc-gen-doc --doc_out=$HTML_DOC --doc_opt=html,$html $input
-done
 
+if [ -f "/usr/local/bin/protoc-gen-doc" ]
+then
+    for group in $group_list
+    do
+        echo -e "generating html document for: $group"
+        html=$group".html"
+        input="adk_message/"$group"/*.proto"
+        protoc --plugin=protoc-gen-doc=./protoc-gen-doc --doc_out=$HTML_DOC --doc_opt=html,$html $input
+    done
+fi
 
 exit 0
 
