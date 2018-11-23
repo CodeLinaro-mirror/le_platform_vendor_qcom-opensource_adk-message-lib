@@ -124,6 +124,9 @@ message AdkMessage {
     adk.msg.audio.PromptPlay audio_prompt_play = 616;
     adk.msg.audio.PlayerUpdated audio_player_updated = 617;
     adk.msg.audio.PlayerMetadataUpdated audio_player_metadata_updated = 618;
+    adk.msg.audio.SourceSet audio_source_set = 619;
+    adk.msg.audio.SourceNext audio_source_next = 620;
+    adk.msg.audio.SourcePrev audio_source_prev = 621;
 
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
