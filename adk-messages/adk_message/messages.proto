@@ -127,6 +127,10 @@ message AdkMessage {
     adk.msg.voiceui.IncZigbeeThermostatTemp voiceui_inc_zigbee_thermostat_temp = 1019;
     adk.msg.voiceui.DecZigbeeThermostatTemp voiceui_dec_zigbee_thermostat_temp = 1020;
     adk.msg.voiceui.Event voiceui_event = 1021;
+    adk.msg.voiceui.StatusThinking voiceui_status_thinking = 1022;
+    adk.msg.voiceui.StatusSpeechDone voiceui_status_speech_done = 1023;
+    adk.msg.voiceui.StatusDirectionOfArrival voiceui_status_direction_of_arrival = 1024;
+    adk.msg.voiceui.StatusAlert voiceui_status_alert = 1025;
 
     // Iotsys group messages
     adk.msg.iotsys.DeviceFriendlyNameUpdated iotsys_device_friendly_name_updated = 1200;
