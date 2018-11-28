@@ -133,7 +133,14 @@ message AdkMessage {
     adk.msg.audio.MicMuteToggle audio_mic_mute_toggle = 622;
     adk.msg.audio.MicMuteSet audio_mic_mute_set = 623;
     adk.msg.audio.MicMuteUpdated audio_mic_mute_updated = 624;
-
+    adk.msg.audio.EqualizerPresetNext audio_equalizer_preset_next = 625;
+    adk.msg.audio.EqualizerPresetPrev audio_equalizer_preset_prev = 626;
+    adk.msg.audio.EqualizerPresetSet audio_equalizer_preset_set = 627;
+    adk.msg.audio.EqualizerPresetUpdated audio_equalizer_preset_updated = 628;
+    adk.msg.audio.ReverbPresetNext audio_reverb_preset_next = 629;
+    adk.msg.audio.ReverbPresetPrev audio_reverb_preset_prev = 630;
+    adk.msg.audio.ReverbPresetSet audio_reverb_preset_set = 631;
+    adk.msg.audio.ReverbPresetUpdated audio_reverb_preset_updated = 632;
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
     adk.msg.allplay.Pause allplay_pause = 801;
