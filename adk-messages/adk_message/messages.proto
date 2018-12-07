@@ -32,6 +32,7 @@ message AdkMessage {
     adk.msg.connectivity.WifiMlanOnboardingStop connectivity_wifi_mlanonboardingstop = 24;
     adk.msg.connectivity.WifiMlanStop connectivity_wifi_mlanstop = 25;
     adk.msg.connectivity.WifiMlanStopped connectivity_wifi_mlanstopped = 26;
+    adk.msg.connectivity.WifiConnected connectivity_wifi_connecting = 27;
 
     // connectivity bt group messages
     adk.msg.connectivity.BtEnable connectivity_bt_enable = 100;
