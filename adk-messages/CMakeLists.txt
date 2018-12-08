@@ -26,6 +26,7 @@ add_library(
 target_include_directories(
   adk-messages PUBLIC
    ${PROJECT_SOURCE_DIR}/messages
+   ${Protobuf_INCLUDE_DIRS}
   )
 
 install(

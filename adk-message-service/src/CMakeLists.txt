@@ -7,8 +7,8 @@ add_library(
 
 target_link_libraries(
   adk-message-service
-  ${ADK_IPC_LIBRARIES}
-  ${ADK_MESSAGES_LIBRARIES}
+  ${ADK_IPC_LDFLAGS}
+  ${ADK_MESSAGES_LDFLAGS}
   )
 
 target_include_directories(
