@@ -4,4 +4,6 @@ package adk.msg.audio;
 
 message PlayerUpdated {
     optional string name = 1;
+    optional string unique_name = 2;
+    optional string player_name = 3;
 }
