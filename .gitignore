@@ -1,0 +1,6 @@
+CMakeLists.txt.user
+
+/adk-message-service/build/
+/adk-messages/build/
+/adk-messages/messages/
+/adk-messages/messages_python/

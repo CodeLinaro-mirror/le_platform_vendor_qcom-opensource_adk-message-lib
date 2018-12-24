@@ -32,6 +32,7 @@ message AdkMessage {
     adk.msg.connectivity.WifiMlanOnboardingStop connectivity_wifi_mlanonboardingstop = 24;
     adk.msg.connectivity.WifiMlanStop connectivity_wifi_mlanstop = 25;
     adk.msg.connectivity.WifiMlanStopped connectivity_wifi_mlanstopped = 26;
+    adk.msg.connectivity.WifiConnected connectivity_wifi_connecting = 27;
 
     // connectivity bt group messages
     adk.msg.connectivity.BtEnable connectivity_bt_enable = 100;
@@ -60,6 +61,35 @@ message AdkMessage {
     adk.msg.connectivity.BtGetState connectivity_bt_getstate = 123;
     adk.msg.connectivity.BtErrorResponse connectivity_bt_errorresponse = 124;
     adk.msg.connectivity.BtExitDiscoverable connectivity_bt_exitdiscoverable = 125;
+    
+    // connectivity zigbee group messages
+    adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
+    adk.msg.connectivity.ZigbeeEnabled connectivity_zigbee_enabled = 151;
+    adk.msg.connectivity.ZigbeeError connectivity_zigbee_error = 152;
+    adk.msg.connectivity.ZigbeeFormNetwork connectivity_zigbee_form_network = 153;
+    adk.msg.connectivity.ZigbeeGetCoordinatorStatus connectivity_zigbee_get_coordinator_status = 154;
+    adk.msg.connectivity.ZigbeeJoinNetwork connectivity_zigbee_join_network = 155;
+    adk.msg.connectivity.ZigbeeNetworkFormed connectivity_zigbee_network_formed = 156;
+    adk.msg.connectivity.ZigbeeNetworkJoined connectivity_zigbee_network_joined = 157;
+    adk.msg.connectivity.ZigbeeRequestDeviceList connectivity_zigbee_request_device_list = 158;
+    adk.msg.connectivity.ZigbeeSetDeviceName connectivity_zigbee_set_device_name = 159;
+    adk.msg.connectivity.ZigbeeAllowDeviceJoining connectivity_zigbee_allow_device_joining = 160;
+    adk.msg.connectivity.ZigbeeCoordinatorStatus connectivity_zigbee_coordinator_status = 161;
+    adk.msg.connectivity.ZigbeeDeviceJoiningStopped connectivity_zigbee_device_joining_stopped = 162;
+    adk.msg.connectivity.ZigbeeDeviceList connectivity_zigbee_device_list = 163;
+    adk.msg.connectivity.ZigbeeDisable connectivity_zigbee_disable = 164;
+    adk.msg.connectivity.ZigbeeDisabled connectivity_zigbee_disabled = 165;
+    adk.msg.connectivity.ZigbeeSetGroupOnOffState connectivity_zigbee_set_group_on_off_state = 166;    
+    adk.msg.connectivity.ZigbeeSetDeviceOnOffState connectivity_zigbee_set_device_on_off_state = 167;
+    adk.msg.connectivity.ZigbeeSetDeviceTemperature connectivity_zigbee_set_device_temperature = 168;
+    adk.msg.connectivity.ZigbeeDeviceOnOffStateChanged connectivity_zigbee_device_on_off_state_changed = 169;
+    adk.msg.connectivity.ZigbeeDeviceTemperatureChanged connectivity_zigbee_device_temperature_changed = 170;
+    adk.msg.connectivity.ZigbeeGroupOnOffStateChanged connectivity_zigbee_group_on_off_state_changed = 171;
+    adk.msg.connectivity.ZigbeeGetAdapterState connectivity_zigbee_get_adapter_state = 172;
+    adk.msg.connectivity.ZigbeeDeviceTemperatureIncreased connectivity_zigbee_device_temperature_increased = 173;
+    adk.msg.connectivity.ZigbeeDeviceTemperatureDecreased connectivity_zigbee_device_temperature_decreased = 174;
+    adk.msg.connectivity.ZigbeeIncreaseTemperature connectivity_zigbee_increase_temperature = 175;
+    adk.msg.connectivity.ZigbeeDecreaseTemperature connectivity_zigbee_decrease_temperature = 176;
 
     // led group messages
     adk.msg.led.StartPattern led_start_pattern = 200;
@@ -94,6 +124,12 @@ message AdkMessage {
     adk.msg.audio.PromptPlay audio_prompt_play = 616;
     adk.msg.audio.PlayerUpdated audio_player_updated = 617;
     adk.msg.audio.PlayerMetadataUpdated audio_player_metadata_updated = 618;
+    adk.msg.audio.SourceSet audio_source_set = 619;
+    adk.msg.audio.SourceNext audio_source_next = 620;
+    adk.msg.audio.SourcePrev audio_source_prev = 621;
+    adk.msg.audio.MicMuteToggle audio_mic_mute_toggle = 622;
+    adk.msg.audio.MicMuteSet audio_mic_mute_set = 623;
+    adk.msg.audio.MicMuteUpdated audio_mic_mute_updated = 624;
 
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
@@ -127,6 +163,10 @@ message AdkMessage {
     adk.msg.voiceui.IncZigbeeThermostatTemp voiceui_inc_zigbee_thermostat_temp = 1019;
     adk.msg.voiceui.DecZigbeeThermostatTemp voiceui_dec_zigbee_thermostat_temp = 1020;
     adk.msg.voiceui.Event voiceui_event = 1021;
+    adk.msg.voiceui.StatusThinking voiceui_status_thinking = 1022;
+    adk.msg.voiceui.StatusSpeechDone voiceui_status_speech_done = 1023;
+    adk.msg.voiceui.StatusDirectionOfArrival voiceui_status_direction_of_arrival = 1024;
+    adk.msg.voiceui.StatusAlert voiceui_status_alert = 1025;
 
     // Iotsys group messages
     adk.msg.iotsys.DeviceFriendlyNameUpdated iotsys_device_friendly_name_updated = 1200;

@@ -5,18 +5,13 @@ project(adk-message-send)
 add_executable(${PROJECT_NAME} "main.cc" ${CMAKE_SOURCE_DIR}/src/adk-message-service.cc
 )
 
-link_directories(
-  ${ADK_IPC_LIBRARY_DIRS}
-  ${ADK_MESSAGES_LIBRARIES}
-)
-
 target_link_libraries (
   ${PROJECT_NAME}
   ${CMAKE_THREAD_LIBS_INIT}
-  ${ADK_IPC_LIBRARIES}
-  ${ADK_MESSAGES_LIBRARIES}
-  ${ADK_MESSAGE_SERVICE_LIBRARIES}
-  ${PROTOBUF_LIBRARY}
+  ${ADK_IPC_LDFLAGS}
+  ${ADK_MESSAGES_LDFLAGS}
+  ${ADK_MESSAGE_SERVICE_LDFLAGS}
+  ${PROTOBUF_LDFLAGS}
 )
 
 target_include_directories(

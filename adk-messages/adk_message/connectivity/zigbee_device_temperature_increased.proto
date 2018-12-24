@@ -1,0 +1,8 @@
+
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message ZigbeeDeviceTemperatureIncreased{
+    required bool status= 1; // The group name to change the on off state
+}

@@ -1,0 +1,8 @@
+
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message ZigbeeIncreaseTemperature{
+  required string name = 1; // The device name to change the temperature on
+}
