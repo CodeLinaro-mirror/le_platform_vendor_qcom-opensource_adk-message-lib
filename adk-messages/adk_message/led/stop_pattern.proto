@@ -3,6 +3,6 @@ syntax = "proto2";
 package adk.msg.led;
 
 message StopPattern {
-    required int32 Pattern = 1;
+    required int32 pattern = 1;
 }
 
