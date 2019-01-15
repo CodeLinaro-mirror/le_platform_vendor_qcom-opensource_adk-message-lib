@@ -170,6 +170,8 @@ message AdkMessage {
     adk.msg.voiceui.StatusSpeechDone voiceui_status_speech_done = 1023;
     adk.msg.voiceui.StatusDirectionOfArrival voiceui_status_direction_of_arrival = 1024;
     adk.msg.voiceui.StatusAlert voiceui_status_alert = 1025;
+    adk.msg.voiceui.DeleteCredential voiceui_delete_credential = 1026;
+    
 
     // Iotsys group messages
     adk.msg.iotsys.DeviceFriendlyNameUpdated iotsys_device_friendly_name_updated = 1200;
