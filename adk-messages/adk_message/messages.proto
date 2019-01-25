@@ -34,6 +34,9 @@ message AdkMessage {
     adk.msg.connectivity.WifiMlanStopped connectivity_wifi_mlanstopped = 26;
     adk.msg.connectivity.WifiConnected connectivity_wifi_connecting = 27;
 
+    adk.msg.connectivity.EthernetConnected connectivity_ethernet_connected = 80;
+    adk.msg.connectivity.EthernetDisconnected connectivity_ethernet_disconnected = 81;
+
     // connectivity bt group messages
     adk.msg.connectivity.BtEnable connectivity_bt_enable = 100;
     adk.msg.connectivity.BtEnabled connectivity_bt_enabled = 101;
