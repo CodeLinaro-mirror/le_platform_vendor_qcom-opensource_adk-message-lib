@@ -143,7 +143,7 @@ message AdkMessage {
     adk.msg.allplay.ToggleRepeat allplay_toggle_repeat = 805;
     adk.msg.allplay.ToggleShuffle allplay_toggle_shuffle = 806;
 
-    // Voice ui group messages
+    // voice ui group messages
     adk.msg.voiceui.AuthenticateAvs voiceui_authenticate_avs = 1000;
     adk.msg.voiceui.AvsOnboardingError voiceui_avs_onboarding_error = 1001;
     adk.msg.voiceui.DatabaseUpdated voiceui_database_updated = 1002;
@@ -173,14 +173,18 @@ message AdkMessage {
     adk.msg.voiceui.DeleteCredential voiceui_delete_credential = 1026;
     
 
-    // Iotsys group messages
+    // iotsys group messages
     adk.msg.iotsys.DeviceFriendlyNameUpdated iotsys_device_friendly_name_updated = 1200;
     
-    // Display group messages
-    adk.msg.display.Notification display_notification   = 1400;
-    adk.msg.display.DeviceName display_device_name      = 1401;
+    // display group messages
+    adk.msg.display.Notification display_notification = 1400;
+    adk.msg.display.DeviceName display_device_name = 1401;
+
+    // system group messages
+    adk.msg.system.DeviceReboot system_device_reboot = 1600;
+    adk.msg.system.DeviceShutdown system_device_shutdown = 1601;
 
     // add your new group here
-    // adk.msg. = 1600;
+    // adk.msg. = 1800;
   }
 }

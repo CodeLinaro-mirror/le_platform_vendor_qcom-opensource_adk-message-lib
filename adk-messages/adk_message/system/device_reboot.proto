@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package adk.msg.system;
+
+message DeviceReboot {
+    optional string display_message = 1;  /* message to display before the reboot */
+    optional bool force_reboot = 2; /* do not wait, force the reboot instantly */
+}
+
