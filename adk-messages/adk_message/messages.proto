@@ -141,6 +141,8 @@ message AdkMessage {
     adk.msg.audio.ReverbPresetPrev audio_reverb_preset_prev = 630;
     adk.msg.audio.ReverbPresetSet audio_reverb_preset_set = 631;
     adk.msg.audio.ReverbPresetUpdated audio_reverb_preset_updated = 632;
+    adk.msg.audio.BtAptxConnected audio_bt_aptx_connected = 633;
+
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
     adk.msg.allplay.Pause allplay_pause = 801;
