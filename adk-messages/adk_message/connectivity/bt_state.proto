@@ -4,5 +4,10 @@ package adk.msg.connectivity;
 
 message BtState {
             required string status = 1;
+            optional bool discoverable = 2;
+            optional bool connectable  = 3;
+            optional bool discovering = 4;
+            optional bool connecting = 5;
+            optional int32 connected_count = 6;
 	}
    
