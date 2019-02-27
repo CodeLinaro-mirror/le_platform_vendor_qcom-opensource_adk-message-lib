@@ -107,18 +107,7 @@ class AdkIpcService : public ipc::Emitter, public ipc::Listener {
       AdkMessage::AdkMsgCase msg_index, const MsgCallback_t& callback,
       DBusAdkMessageSignal::SubscriptionToken* subscription_token);
 
-  /**
-   * @brief A blocking call that will wait until the calls to
-   * StartServerService and StartSignalListeners have been made by the IPC
-   * service
-   */
-  void WaitForInitialisation();
-
  private:
-  enum ServiceStarted { kEmitter, kListener };
-
-  struct Private;
-  std::unique_ptr<Private> self_;
   bool StartServerService() override;
   bool StartSignalListeners() override;
 
@@ -134,28 +123,20 @@ class AdkIpcService : public ipc::Emitter, public ipc::Listener {
   bool send_to_ipc(std::string arg0, std::string arg1, std::string arg2);
 };
 
-struct AdkIpcService::Private {
-  MsgQueue<ServiceStarted> msg_queue_;
-};
-
 AdkIpcService::AdkIpcService(std::string emitter_name,
                              std::string listener_name)
-    : ipc::Emitter(emitter_name),
-      ipc::Listener(listener_name),
-      self_(new AdkIpcService::Private) {
+    : ipc::Emitter(emitter_name), ipc::Listener(listener_name) {
   cout << "Adk Ipc Service service started" << endl;
 }
 
 AdkIpcService::~AdkIpcService() = default;
 
 bool AdkIpcService::StartServerService() {
-  self_->msg_queue_.add(ServiceStarted::kEmitter);
-  std::cout << " StartServerService()" << std::endl;
+  return true;
 }
 
 bool AdkIpcService::StartSignalListeners() {
-  self_->msg_queue_.add(ServiceStarted::kListener);
-  std::cout << " StartSignalListeners()" << std::endl;
+  return true;
 }
 
 bool AdkIpcService::send_to_ipc(std::string arg0, std::string arg1,
@@ -273,29 +254,8 @@ bool AdkIpcService::subscribe_ipc_msg(
   return true;
 }
 
-void AdkIpcService::WaitForInitialisation() {
-  bool listener_started = false;
-  bool emitter_started = false;
-  while (!listener_started || !emitter_started) {
-    auto status = self_->msg_queue_.remove();
-    switch (status) {
-      case kEmitter:
-        emitter_started = true;
-        break;
-      case kListener:
-        listener_started = true;
-        break;
-      default:
-        break;
-    }
-  }
-}
-
 struct AdkMessageService::Private {
   explicit Private(std::string interface_name) : kBusName(interface_name) {}
-
-  std::thread listener_thread_;
-  std::thread server_thread_;
 
   std::vector<AdkIpcService::DBusAdkMessageSignal::SubscriptionToken>
       subscription_list;
@@ -323,17 +283,14 @@ bool AdkMessageService::Initialise() {
   if (self_->adk_ipc_service_ == nullptr) {
     return false;
   }
-  self_->listener_thread_ = std::thread{[this]() {
-    self_->adk_ipc_service_->adk::ipc::Listener::LaunchConnection();
-  }};
 
-  self_->server_thread_ = std::thread{[this]() {
-    self_->adk_ipc_service_->adk::ipc::Emitter::LaunchConnection();
-  }};
+  if (!self_->adk_ipc_service_->adk::ipc::Listener::LaunchConnection()) {
+    return false;
+  }
+  if (!self_->adk_ipc_service_->adk::ipc::Emitter::LaunchConnection()) {
+    return false;
+  }
 
-  // Block the return of control to the calling function untill the Service has
-  // been registered.
-  self_->adk_ipc_service_->WaitForInitialisation();
   return true;
 }
 
@@ -380,10 +337,7 @@ bool AdkMessageService::Unsubscribe(SubscriptionToken subscription_token) {
   return true;
 }
 
-AdkMessageService::~AdkMessageService() {
-  self_->listener_thread_.join();
-  self_->server_thread_.join();
-}
+AdkMessageService::~AdkMessageService() = default;
 
 }  // namespace msg
 }  // namespace adk
