@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2018, The Linux Foundation. All rights reserved.
+Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -35,6 +35,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <ctime>
 #include <iostream>
 #include "adk/message-service/adk-message-service.h"
+#include <signal.h>
 
 using namespace std;
 using std::cout;
