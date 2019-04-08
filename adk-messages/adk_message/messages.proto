@@ -133,6 +133,15 @@ message AdkMessage {
     adk.msg.audio.MicMuteToggle audio_mic_mute_toggle = 622;
     adk.msg.audio.MicMuteSet audio_mic_mute_set = 623;
     adk.msg.audio.MicMuteUpdated audio_mic_mute_updated = 624;
+    adk.msg.audio.EqualizerPresetNext audio_equalizer_preset_next = 625;
+    adk.msg.audio.EqualizerPresetPrev audio_equalizer_preset_prev = 626;
+    adk.msg.audio.EqualizerPresetSet audio_equalizer_preset_set = 627;
+    adk.msg.audio.EqualizerPresetUpdated audio_equalizer_preset_updated = 628;
+    adk.msg.audio.ReverbPresetNext audio_reverb_preset_next = 629;
+    adk.msg.audio.ReverbPresetPrev audio_reverb_preset_prev = 630;
+    adk.msg.audio.ReverbPresetSet audio_reverb_preset_set = 631;
+    adk.msg.audio.ReverbPresetUpdated audio_reverb_preset_updated = 632;
+    adk.msg.audio.BtAptxConnected audio_bt_aptx_connected = 633;
 
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
@@ -143,7 +152,7 @@ message AdkMessage {
     adk.msg.allplay.ToggleRepeat allplay_toggle_repeat = 805;
     adk.msg.allplay.ToggleShuffle allplay_toggle_shuffle = 806;
 
-    // Voice ui group messages
+    // voice ui group messages
     adk.msg.voiceui.AuthenticateAvs voiceui_authenticate_avs = 1000;
     adk.msg.voiceui.AvsOnboardingError voiceui_avs_onboarding_error = 1001;
     adk.msg.voiceui.DatabaseUpdated voiceui_database_updated = 1002;
@@ -170,15 +179,21 @@ message AdkMessage {
     adk.msg.voiceui.StatusSpeechDone voiceui_status_speech_done = 1023;
     adk.msg.voiceui.StatusDirectionOfArrival voiceui_status_direction_of_arrival = 1024;
     adk.msg.voiceui.StatusAlert voiceui_status_alert = 1025;
+    adk.msg.voiceui.DeleteCredential voiceui_delete_credential = 1026;
+    
 
-    // Iotsys group messages
+    // iotsys group messages
     adk.msg.iotsys.DeviceFriendlyNameUpdated iotsys_device_friendly_name_updated = 1200;
     
-    // Display group messages
-    adk.msg.display.Notification display_notification   = 1400;
-    adk.msg.display.DeviceName display_device_name      = 1401;
+    // display group messages
+    adk.msg.display.Notification display_notification = 1400;
+    adk.msg.display.DeviceName display_device_name = 1401;
+
+    // system group messages
+    adk.msg.system.DeviceReboot system_device_reboot = 1600;
+    adk.msg.system.DeviceShutdown system_device_shutdown = 1601;
 
     // add your new group here
-    // adk.msg. = 1600;
+    // adk.msg. = 1800;
   }
 }

@@ -297,14 +297,15 @@ rm -rf $HTML_DIR
 mkdir -p $HTML_DOC
 echo -e "\n"
 
-if [ -f "/usr/local/bin/protoc-gen-doc" ]
+if [ -x "$(command -v protoc-gen-doc )" ]
 then
+    echo Found protoc-gen-doc in path
     for group in $group_list
     do
         echo -e "generating html document for: $group"
         html=$group".html"
         input="adk_message/"$group"/*.proto"
-        protoc --plugin=protoc-gen-doc=./protoc-gen-doc --doc_out=$HTML_DOC --doc_opt=html,$html $input
+        protoc --doc_out=$HTML_DOC --doc_opt=html,$html $input
     done
 fi
 
