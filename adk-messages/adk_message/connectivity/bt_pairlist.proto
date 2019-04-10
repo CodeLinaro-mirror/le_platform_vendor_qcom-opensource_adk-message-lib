@@ -6,6 +6,7 @@ message BtPairList {
         message PairList {
             optional string address = 1;
             optional string name = 2;
+            optional bool connected = 3;
 	}
    
 	repeated  PairList bt_pair_list = 1;
