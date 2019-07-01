@@ -64,6 +64,10 @@ message AdkMessage {
     adk.msg.connectivity.BtGetState connectivity_bt_getstate = 123;
     adk.msg.connectivity.BtErrorResponse connectivity_bt_errorresponse = 124;
     adk.msg.connectivity.BtExitDiscoverable connectivity_bt_exitdiscoverable = 125;
+    adk.msg.connectivity.BtGetName connectivity_bt_getname = 126;
+    adk.msg.connectivity.BtSetName connectivity_bt_setname = 127;
+    adk.msg.connectivity.BtName connectivity_bt_name = 128;
+
     
     // connectivity zigbee group messages
     adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
