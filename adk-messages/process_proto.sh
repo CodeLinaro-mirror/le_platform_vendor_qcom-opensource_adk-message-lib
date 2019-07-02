@@ -291,7 +291,7 @@ echo -e "\n#endif  // MESSAGES_MESSAGES_H" >> $OUTPUT_DIR/$API_H_FILE
 echo -e "$namespace_footer" >> $OUTPUT_DIR/$API_CC_FILE
 
 #Generate HTML documentation
-HTML_DOC="doc"
+HTML_DOC="${OUTPUT_DIR}/../doc"
 cd $PROTO_DIR/..
 rm -rf $HTML_DIR
 mkdir -p $HTML_DOC
