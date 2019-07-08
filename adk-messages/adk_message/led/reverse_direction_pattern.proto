@@ -2,8 +2,10 @@ syntax = "proto2";
 
 package adk.msg.led;
 
+/** This messages is used to drive a pattern which reverses a previous direction indication.
+*/
 message ReverseDirectionPattern {
     required int32 pattern = 1;
-    required int32 direction = 2;
+    required int32 direction = 2; /** 0 to 359 degrees; if omitted the pattern will use the direction from the last indicate_direction_pattern */
 }
 
