@@ -37,6 +37,9 @@ message AdkMessage {
     adk.msg.connectivity.EthernetConnected connectivity_ethernet_connected = 80;
     adk.msg.connectivity.EthernetDisconnected connectivity_ethernet_disconnected = 81;
 
+    adk.msg.connectivity.GetNetworkInfo connectivity_get_network_info = 82;
+    adk.msg.connectivity.NetworkInfo connectivity_network_info = 83;
+
     // connectivity bt group messages
     adk.msg.connectivity.BtEnable connectivity_bt_enable = 100;
     adk.msg.connectivity.BtEnabled connectivity_bt_enabled = 101;
