@@ -52,7 +52,7 @@ typedef typename ipc::Listener::DBusAdkMessageSignal::SubscriptionToken
  * AdkMessage system. The InitialiseIPC() function must be called before making
  * any calls to the send or subscription methods
  */
-class AdkMessageService final {
+class AdkMessageService {
  private:
   struct Private;
   std::unique_ptr<Private> self_;
@@ -65,7 +65,7 @@ class AdkMessageService final {
    * respectively
    */
   explicit AdkMessageService(const std::string &interface_name);
-  ~AdkMessageService();
+  virtual ~AdkMessageService();
 
   // Delete Copy Constructor
   AdkMessageService(const AdkMessageService &) = delete;
@@ -77,14 +77,14 @@ class AdkMessageService final {
    * in uknown behaviour.
    * @return True if the ADK Message Service could be started successfully.
    */
-  bool Initialise();
+  virtual bool Initialise();
 
   /**
    * @brief Send an AdkMessage on the IPC
    * @param[in] adk_message The AdkMessage to send on the IPC
    * @return False if the message could not be sent or is uknown to the library.
    */
-  bool Send(const AdkMessage &adk_message);
+  virtual bool Send(const AdkMessage &adk_message);
 
   /**
    * @brief register a callback function for all messages on the dbus
@@ -93,7 +93,7 @@ class AdkMessageService final {
    * listener callback. Used to unregister the callback from the IPC
    * @return False if the callback could not be registered.
    */
-  bool Subscribe(const MsgCallback_t &callback,
+  virtual bool Subscribe(const MsgCallback_t &callback,
                  SubscriptionToken *subscription_token = nullptr);
 
   /**
@@ -104,7 +104,7 @@ class AdkMessageService final {
    * listener callback. Used to unregister the callback from the IPC
    * @return False if the callback could not be registered.
    */
-  bool Subscribe(std::string group, const MsgCallback_t &callback,
+  virtual bool Subscribe(std::string group, const MsgCallback_t &callback,
                  SubscriptionToken *subscription_token = nullptr);
 
   /**
@@ -115,7 +115,7 @@ class AdkMessageService final {
    * listener callback. Used to unregister the callback from the IPC
    * @return False if the callback could not be registered.
    */
-  bool Subscribe(AdkMessage::AdkMsgCase msg_index,
+  virtual bool Subscribe(AdkMessage::AdkMsgCase msg_index,
                  const MsgCallback_t &callback,
                  SubscriptionToken *subscription_token = nullptr);
 
@@ -126,7 +126,7 @@ class AdkMessageService final {
    * unregister.
    * @return True if the callback was successfully unregistered.
    */
-  bool Unsubscribe(SubscriptionToken subscription_token);
+  virtual bool Unsubscribe(SubscriptionToken subscription_token);
 };
 
 }  // namespace msg

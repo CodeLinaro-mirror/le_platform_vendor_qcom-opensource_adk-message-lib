@@ -2,6 +2,8 @@ syntax = "proto2";
 
 package adk.msg.led;
 
+/** Stop an existing pattern from running; note that this will just stop any animation in progress, it does not change any LED color.
+*/
 message StopPattern {
     required int32 pattern = 1;
 }

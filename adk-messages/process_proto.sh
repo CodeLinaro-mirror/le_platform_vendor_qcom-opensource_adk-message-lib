@@ -307,6 +307,9 @@ then
         input="adk_message/"$group"/*.proto"
         protoc --doc_out=$HTML_DOC --doc_opt=html,$html $input
     done
+    pushd "./$HTML_DOC"
+    tree -H "." -L 1 --noreport --charset utf-8 -P "*.html" > "index.html"
+    popd
 fi
 
 exit 0
