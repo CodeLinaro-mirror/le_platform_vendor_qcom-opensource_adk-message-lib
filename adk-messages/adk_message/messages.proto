@@ -37,6 +37,9 @@ message AdkMessage {
     adk.msg.connectivity.EthernetConnected connectivity_ethernet_connected = 80;
     adk.msg.connectivity.EthernetDisconnected connectivity_ethernet_disconnected = 81;
 
+    adk.msg.connectivity.GetNetworkInfo connectivity_get_network_info = 82;
+    adk.msg.connectivity.NetworkInfo connectivity_network_info = 83;
+
     // connectivity bt group messages
     adk.msg.connectivity.BtEnable connectivity_bt_enable = 100;
     adk.msg.connectivity.BtEnabled connectivity_bt_enabled = 101;
@@ -64,6 +67,10 @@ message AdkMessage {
     adk.msg.connectivity.BtGetState connectivity_bt_getstate = 123;
     adk.msg.connectivity.BtErrorResponse connectivity_bt_errorresponse = 124;
     adk.msg.connectivity.BtExitDiscoverable connectivity_bt_exitdiscoverable = 125;
+    adk.msg.connectivity.BtGetName connectivity_bt_getname = 126;
+    adk.msg.connectivity.BtSetName connectivity_bt_setname = 127;
+    adk.msg.connectivity.BtName connectivity_bt_name = 128;
+
     
     // connectivity zigbee group messages
     adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;

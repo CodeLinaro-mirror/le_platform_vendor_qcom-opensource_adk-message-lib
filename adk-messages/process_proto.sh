@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 #Copyright (c) 2018, The Linux Foundation. All rights reserved.
 

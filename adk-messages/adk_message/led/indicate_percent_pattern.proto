@@ -2,8 +2,10 @@ syntax = "proto2";
 
 package adk.msg.led;
 
+/** This pattern illuminates the specified percentage of LEDs in the group. This can only be used with a 'Percent' pattern. If pattern does not correspond to a percent pattern, the command is ignored.
+*/
 message IndicatePercentPattern {
     optional int32 pattern = 1;
-    optional int32 percent = 2;
+    optional int32 percent = 2; /** 0 to 100 */
 }
 
