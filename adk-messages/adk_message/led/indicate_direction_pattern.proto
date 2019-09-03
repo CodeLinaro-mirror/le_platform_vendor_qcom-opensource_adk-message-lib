@@ -7,5 +7,6 @@ package adk.msg.led;
 message IndicateDirectionPattern {
     optional int32 pattern = 1;
     optional int32 direction = 2; /** 0 to 359 degrees */
+    optional int32 priority = 3;
 }
 

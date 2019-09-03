@@ -5,5 +5,6 @@ package adk.msg.led;
 /** Used to start a configured LED pattern; This is not suitable for percent or direction patterns which need a specific message to begin */
 message StartPattern {
     required int32 pattern = 1;
+    optional int32 priority = 2;
 }
 
