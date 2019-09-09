@@ -38,25 +38,35 @@ message NetworkInfo {
         message HomeConnection {
             optional string  connectivity    =  1;   /* ethernet/wifi/disabled */
             optional string  interface       =  2;   /* eth0/wlan0/wlan1/wlan2 interface */
-            optional string  ip_address      =  3;   /* IP address of the link */
+            optional string  ip_address      =  3;   /* IP (V4) address of the link */
             optional string  mac_address     =  4;   /* MAC address for the interface */
             optional string  ssid            =  5;   /* Remote AP SSID, empty if connectivity is over Ethernet */
             optional string  bssid           =  6;   /* Remote AP BSSID, empty if connectivity is over Ethernet */
-            optional string  encryption      =  7;   /* Encryption of remote AP, empty if connectivity is over Ethernet */
+            optional string  encryption      =  7;   /* Encryption (OPEN/WEP/WPA2-PSK) of remote AP, empty if connectivity is over Ethernet */
             optional int32   rssi            =  8;   /* Signal strength for the connection, empty if connectivity is over Ethernet */
-            optional int32   frequency       =  9;   /* Channel frequency for the connection, empty if connectivity is over Ethernet */
+            optional int32   frequency       =  9;   /* Channel frequency (in MHz) for the connection, empty if connectivity is over Ethernet */
         }
         message MlanConnection {
             optional string  connectivity    =  1;    /* wifi/disabled */
             optional string  mode            =  2;    /* AP/STA mode for the MLAN*/
             optional string  interface       =  3;    /* wlan0/wlan1/wlan2 interface */
-            optional string  ip_address      =  4;    /* IP address of the link */
+            optional string  ip_address      =  4;    /* IP (V4) address of the link */
             optional string  mac_address     =  5;    /* MAC address for the interface */
             optional string  ssid            =  6;    /* Remote AP SSID in STA mode, or of MLAN AP in AP mode */
             optional string  bssid           =  7;    /* Remote AP BSSID in STA mode, or of MLAN AP in AP mode */
-            optional string  encryption      =  8;    /* Encryption of remote AP in STA mode, or encryption in local MLAN AP in AP mode */
+            optional string  encryption      =  8;    /* Encryption (OPEN/WEP/WPA2-PSK) of remote AP in STA mode, or encryption in local MLAN AP in AP mode */
             optional int32   rssi            =  9;    /* Signal strength for the connection, empty if mode is AP */
-            optional int32   frequency       = 10;    /* Channel frequency for the connection/AP */
+            optional int32   frequency       = 10;    /* Channel frequency (in MHz) for the connection/AP */
+        }
+        message Onboarding {
+            optional string  connectivity    =  1;    /* wifi/disabled */
+            optional string  interface       =  2;    /* wlan0/wlan1/wlan2 interface */
+            optional string  ip_address      =  3;    /* IP (V4) address of the link */
+            optional string  mac_address     =  4;    /* MAC address for the interface */
+            optional string  ssid            =  5;    /* SSID of Onboard AP */
+            optional string  bssid           =  6;    /* BSSID of Onboard AP */
+            optional string  encryption      =  7;    /* Encryption (OPEN/WEP/WPA2-PSK) of Onboard AP*/
+            optional int32   frequency       =  8;    /* Channel frequency (in MHz) of Onboard AP */
         }
         message Bridge {
             optional string  interface       = 1;    /* bridge0/1 */
@@ -65,5 +75,6 @@ message NetworkInfo {
 
         optional HomeConnection home_connection = 1;
         optional MlanConnection mlan_connection = 2;
-        optional Bridge bridge = 3;
+        optional Onboarding     onboarding      = 3;
+        optional Bridge bridge = 4;
     }

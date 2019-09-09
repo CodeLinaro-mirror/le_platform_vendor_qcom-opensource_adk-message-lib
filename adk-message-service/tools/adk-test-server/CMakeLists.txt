@@ -4,6 +4,8 @@ project(adk-test-server)
 
 add_executable(${PROJECT_NAME} "main.cc" ${CMAKE_SOURCE_DIR}/src/adk-message-service.cc)
 
+find_package(XMLRPC REQUIRED c++2 libwww-client cgi-server abyss-server)
+
 target_link_libraries (
   ${PROJECT_NAME}
   ${CMAKE_THREAD_LIBS_INIT}
