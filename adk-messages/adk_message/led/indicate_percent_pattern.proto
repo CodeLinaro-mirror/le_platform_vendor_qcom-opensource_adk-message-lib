@@ -7,6 +7,5 @@ package adk.msg.led;
 message IndicatePercentPattern {
     optional int32 pattern = 1;
     optional int32 percent = 2; /** 0 to 100 */
-    optional int32 priority = 3;
 }
 
