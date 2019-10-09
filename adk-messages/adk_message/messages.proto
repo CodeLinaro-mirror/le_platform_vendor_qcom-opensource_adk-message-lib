@@ -202,6 +202,11 @@ message AdkMessage {
     adk.msg.system.DeviceReboot system_device_reboot = 1600;
     adk.msg.system.DeviceShutdown system_device_shutdown = 1601;
 
+    adk.msg.system.LowLatencyModeEnable   system_low_latency_mode_enable   = 1602;
+    adk.msg.system.LowLatencyModeEnabled  system_low_latency_mode_enabled  = 1603;
+    adk.msg.system.LowLatencyModeDisable  system_low_latency_mode_disable  = 1604;
+    adk.msg.system.LowLatencyModeDisabled system_low_latency_mode_disabled = 1605;
+
     // add your new group here
     // adk.msg. = 1800;
   }
