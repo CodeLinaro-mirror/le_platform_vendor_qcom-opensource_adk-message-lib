@@ -1,9 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.button;
-
-message Pressed {
-    required string button = 1;
-    optional int32 duration = 2;
-  }
-

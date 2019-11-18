@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message PromptPlay {
-optional string type = 1;
-optional string name = 2;
-}

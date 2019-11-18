@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.voiceui;
-
-message SetDefaultClient {
-    optional string client = 1;
-  }
-

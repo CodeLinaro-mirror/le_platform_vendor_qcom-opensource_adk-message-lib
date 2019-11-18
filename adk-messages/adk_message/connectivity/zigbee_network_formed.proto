@@ -1,8 +1,0 @@
-syntax = "proto2";
- 
-package adk.msg.connectivity;
- 
-message ZigbeeNetworkFormed {
-    required bool status = 1;
-    optional int32 channel = 2;
-}

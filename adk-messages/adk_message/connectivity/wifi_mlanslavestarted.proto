@@ -1,9 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.connectivity;
-
-message WifiMlanSlaveStarted {
-            required string status = 1;
-            optional string ssid = 2;
-	}
-   

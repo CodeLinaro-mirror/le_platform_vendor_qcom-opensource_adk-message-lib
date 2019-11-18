@@ -1,7 +1,0 @@
-syntax = "proto2";
- 
-package adk.msg.connectivity;
- 
-message ZigbeeEnabled {
-    required bool status = 1;
-}

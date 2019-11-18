@@ -1,0 +1,159 @@
+/*
+ *Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are
+ *met:
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following
+ *      disclaimer in the documentation and/or other materials provided
+ *      with the distribution.
+ *    * Neither the name of The Linux Foundation nor the names of its
+ *      contributors may be used to endorse or promote products derived
+ *      from this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+ *WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+ *MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+ *ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+ *BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ *CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ *SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+ *BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+ *OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+ *IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtClearPairedList {
+}
+
+message BtClearPairedListStatus {
+    required string status = 1; ///success or failed
+}
+
+message BtConnected {
+    required string address = 1; ///BT address
+}
+
+message BtConnect {
+    optional string address = 1; /// BT address
+}
+
+message BtDisabled {
+    required string status = 1; ///success or failed
+}
+
+message BtDisable {
+}
+
+message BtDisconnected {
+    required string address = 1;
+}
+
+message BtDisconnect {
+    optional string address = 1;
+}
+
+message BtDiscoverable {
+    required string status = 1;
+}
+
+message BtEnabled {
+    required string status = 1;
+}
+
+message BtEnable {
+}
+
+message BtErrorResponse {
+    required string status = 1;
+    optional string address = 2;
+}
+
+message BtExitDiscoverable {
+}
+
+// Message to retrieve the bluetooth adapter's name
+// Returns a BtName message
+message BtGetName {
+}
+
+message BtGetPairedList {
+}
+
+message BtGetState {
+}
+
+// Message to hold bluetooth adapter's name
+// Returned from a GetName request
+message BtName {
+    required string name = 1; // Parameter holding the bluetooth adapter's name
+    optional string address = 2; //Optional parameter holding the bluetooth adapter's address
+}
+
+message BtPaired {
+    optional string address = 1;
+    optional string name = 2;
+}
+
+message BtPairList {
+    message PairList {
+        optional string address = 1;
+        optional string name = 2;
+        optional bool connected = 3;
+    }
+    repeated  PairList bt_pair_list = 1;
+}
+
+message BtPair {
+    required string address = 1;
+}
+
+message BtScanResult {
+    optional string address = 1;
+    optional string name = 2;
+}
+
+message BtScanStart {
+}
+
+message BtScanStopped {
+    required string status = 1;
+}
+
+message BtScanStop {
+}
+
+message BtSetDiscoverable {
+    required int32 timeout = 1;
+}
+
+// Message used to change the bluetooth adapter's name
+message BtSetName {
+    required string name = 1; // Paramater that specifies the adapter's new name
+}
+
+message BtState {
+    required string status = 1;
+    optional bool discoverable = 2;
+    optional bool connectable  = 3;
+    optional bool discovering = 4;
+    optional bool connecting = 5;
+    optional int32 connected_count = 6;
+}
+
+message BtUnpaired {
+    optional string address = 1;
+    optional string name = 2;
+}
+
+message BtUnpair {
+    required string address = 1;
+}

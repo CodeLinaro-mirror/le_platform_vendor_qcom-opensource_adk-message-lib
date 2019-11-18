@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.connectivity;
-
-message BtDisconnect {
-            optional string address = 1;
-	}
-   

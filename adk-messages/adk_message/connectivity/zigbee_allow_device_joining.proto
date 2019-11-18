@@ -1,7 +1,0 @@
-syntax = "proto2";
- 
-package adk.msg.connectivity;
- 
-message ZigbeeAllowDeviceJoining {
-    required uint32 duration = 1; // The duration in seconds to allow joining for. This value will be concatenated to a uint8. i.e. any value greater will be set to 255.             
-}

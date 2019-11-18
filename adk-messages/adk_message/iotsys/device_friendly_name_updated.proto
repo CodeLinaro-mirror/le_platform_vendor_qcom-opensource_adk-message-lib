@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.iotsys;
-
-message DeviceFriendlyNameUpdated {
-    optional string name = 1;
-}
-

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#Copyright (c) 2018, The Linux Foundation. All rights reserved.
+#Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
 
 #Redistribution and use in source and binary forms, with or without
 #modification, are permitted provided that the following conditions are
@@ -143,9 +143,9 @@ mkdir -p $OUTPUT_DIR_PYTHON
 echo -e "\n=== Discover the groups and messages ==="
 
 # get a list of all the directories (group names) and .proto files
-group_list=$(find $PROTO_DIR -mindepth 1 -type d -printf '%f ')
-proto_list=$(find $PROTO_DIR -mindepth 2 -name "*.proto" -printf '%p ')
-proto_list_no_parent=$(find $PROTO_DIR -mindepth 2 -name "*.proto" -printf '%P ')
+group_list=$(find $PROTO_DIR -maxdepth 2 \! -path "$PROTO_DIR/messages.proto" -iname "*.proto" | sed -re "s#$PROTO_DIR/([^/]+)(/.+|\.proto)#\1#" | sort -u)
+proto_list=$(find $PROTO_DIR -maxdepth 2 \! -path "$PROTO_DIR/messages.proto" -iname "*.proto" -printf '%p ')
+proto_list_no_parent=$(find $PROTO_DIR -maxdepth 2 \! -path "$PROTO_DIR/messages.proto" -iname "*.proto" -printf '%P ')
 
 echo Groups found: $group_list
 echo Proto files found: $proto_list
@@ -221,35 +221,23 @@ echo -e "\n// Group source files" >> $OUTPUT_DIR/$API_CC_FILE
 #
 for group in $group_list
 do
-	echo -e "\nprocessing group: $group"
-
-	# create the group level group API files
-    create_file $OUTPUT_DIR/$group/$API_H_FILE 
-    create_file $OUTPUT_DIR/$group/$API_CC_FILE
+    echo -e "\nprocessing group: $group"
     
     # add the group to the top level API H and CC files
     echo -e "\n// Group: \"$group\" source files" >> $OUTPUT_DIR/$API_H_FILE
-    echo "#include \"$group/$API_H_FILE\"" >> $OUTPUT_DIR/$API_H_FILE
     echo -e "\n// Group: \"$group\" source files" >> $OUTPUT_DIR/$API_CC_FILE
-    echo "#include \"$group/$API_CC_FILE\"" >> $OUTPUT_DIR/$API_CC_FILE
-	# create the API_H_FILE and API_CC_FILE files for each group
-	for h_file in $OUTPUT_DIR/$group/*.pb.h
-	do
-		echo "#include \"$(basename $h_file)\"" >> $OUTPUT_DIR/$group/$API_H_FILE
-	done
 
-	for cc_file in $OUTPUT_DIR/$group/*.pb.cc
-    do
-        echo "#include \"$(basename $cc_file)\"" >> $OUTPUT_DIR/$group/$API_CC_FILE
-    done
+    # add all the includes for the group to the top level API H and CC files
+    find $OUTPUT_DIR -path "$OUTPUT_DIR/$group*.pb.h" -printf "#include \"%P\"\n" >> $OUTPUT_DIR/$API_H_FILE
+    find $OUTPUT_DIR -path "$OUTPUT_DIR/$group*.pb.cc" -printf "#include \"%P\"\n" >> $OUTPUT_DIR/$API_CC_FILE
 
     # add to the lookup table
-    pascal_case_group=$(echo $group | sed -re "s~(^|_)(.)~\U\2~g")
-    for cc_file in $OUTPUT_DIR/$group/*.pb.cc
+    pascal_case_group=$(echo $group | sed -re "s/(^|_)(.)/\U\2/g")
+    proto_msg_list=$(grep -E "^\s*adk\.msg\.$group\..+" $PROTO_DIR/$API_PROTO_FILE | sed -re "s/[^_]+_([^ =]+).*/\1/")
+    for msg_base_name in $proto_msg_list
     do
-        base_cc_file=$(basename -s .pb.cc $cc_file)
-        pascal_case_name=$(echo $base_cc_file | sed -re "s~(^|_)(.)~\U\2~g")
-        dbus_table_row="$(printf "$dbus_table_row_format" $pascal_case_group$pascal_case_name $group $base_cc_file)\n"
+        pascal_case_name=$(echo $msg_base_name | sed -re "s/(^|_)(.)/\U\2/g")
+        dbus_table_row="$(printf "$dbus_table_row_format" $pascal_case_group$pascal_case_name $group $msg_base_name)\n"
         dbus_table_body="$dbus_table_body$dbus_table_row"
 
         msg_name_table_row="$(printf "$msg_name_row_format" $pascal_case_group$pascal_case_name $pascal_case_group$pascal_case_name)\n"
@@ -292,8 +280,7 @@ echo -e "$namespace_footer" >> $OUTPUT_DIR/$API_CC_FILE
 
 #Generate HTML documentation
 HTML_DOC="${OUTPUT_DIR}/../doc"
-cd $PROTO_DIR/..
-rm -rf $HTML_DIR
+rm -rf $HTML_DOC
 mkdir -p $HTML_DOC
 echo -e "\n"
 
@@ -303,9 +290,9 @@ then
     for group in $group_list
     do
         echo -e "generating html document for: $group"
-        html=$group".html"
-        input="adk_message/"$group"/*.proto"
-        protoc --doc_out=$HTML_DOC --doc_opt=html,$html $input
+        html_output="$group.html"
+        input=$(find $PROTO_DIR -path "$PROTO_DIR/$group*.proto" -printf "%p ")
+        protoc --doc_out=$HTML_DOC --doc_opt=html,$html_output $input
     done
     pushd "./$HTML_DOC"
     tree -H "." -L 1 --noreport --charset utf-8 -P "*.html" > "index.html"
