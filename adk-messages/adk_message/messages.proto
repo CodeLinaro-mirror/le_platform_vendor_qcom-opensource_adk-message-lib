@@ -101,7 +101,6 @@ message AdkMessage {
     adk.msg.connectivity.BtSetName connectivity_bt_setname = 127;
     adk.msg.connectivity.BtName connectivity_bt_name = 128;
 
-    
     // connectivity zigbee group messages
     adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
     adk.msg.connectivity.ZigbeeEnabled connectivity_zigbee_enabled = 151;
@@ -237,7 +236,11 @@ message AdkMessage {
     adk.msg.system.LowLatencyModeDisable  system_low_latency_mode_disable  = 1604;
     adk.msg.system.LowLatencyModeDisabled system_low_latency_mode_disabled = 1605;
 
+    // example group messages
+    adk.msg.example.WifiBleStartAdvertising example_wifi_ble_start_advertising = 1800;
+    adk.msg.example.WifiBleStopAdvertising example_wifi_ble_stop_advertising = 1801;
+
     // add your new group here
-    // adk.msg. = 1800;
+    // adk.msg. = 2000;
   }
 }
