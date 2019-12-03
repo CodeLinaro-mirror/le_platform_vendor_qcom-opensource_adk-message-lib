@@ -240,7 +240,10 @@ message AdkMessage {
     adk.msg.example.WifiBleStartAdvertising example_wifi_ble_start_advertising = 1800;
     adk.msg.example.WifiBleStopAdvertising example_wifi_ble_stop_advertising = 1801;
 
-    // add your new group here
+    // Internal ADK messages to be added here
     // adk.msg. = 2000;
+
+    // Reserved block for Vendor Specific Messages from 8000 to 9999 inclusive
+    // adk.msg.vendor. = 8000
   }
 }
