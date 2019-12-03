@@ -292,9 +292,9 @@ then
         echo -e "generating html document for: $group"
         html_output="$group.html"
         input=$(find $PROTO_DIR -path "$PROTO_DIR/$group*.proto" -printf "%p ")
-        protoc --doc_out=$HTML_DOC --doc_opt=html,$html_output $input
+        protoc --doc_out=$HTML_DOC --doc_opt=html,$html_output -I$PROTO_DIR $input
     done
-    pushd "./$HTML_DOC"
+    pushd "$HTML_DOC"
     tree -H "." -L 1 --noreport --charset utf-8 -P "*.html" > "index.html"
     popd
 fi
