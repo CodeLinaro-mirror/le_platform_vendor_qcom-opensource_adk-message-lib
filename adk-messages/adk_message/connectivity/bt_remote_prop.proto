@@ -1,0 +1,10 @@
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message BtRemoteProp {
+            required string address = 1; ///BT address
+			required string cod = 2; ///Class of Device
+			required string uuids = 3; /// 16 bits UUID of remote device, UUIDs are seperated by ';'
+	}
+   
