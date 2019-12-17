@@ -31,124 +31,244 @@ syntax = "proto2";
 
 package adk.msg.connectivity;
 
-message WifiCompleteOnboarding {
-}
-
-message WifiConnected {
-    optional string ssid = 1;
-    optional string status = 2;
-    optional int32 freq = 3;
-}
-
-message WifiConnecting {
-    optional string ssid = 1;
-}
-
-message WifiConnect {
-    optional string ssid = 1;
-    optional string password = 2;
-    optional bool homeap = 3;
-    optional bool wps = 4;
-}
-
-message WifiDisabled {
-    required string status = 1;
-}
-
-message WifiDisable {
-}
-
-message WifiEnabled {
-    required string status = 1;
-}
 
 /**
- * WifiEnable message
+ * WifiEnable - Enable Wi-Fi in the device
+ * Connectivity manager shall enable the Wi-Fi in the device on receiving this message.
  */
 message WifiEnable {
 }
 
-message WifiMlanAPGetCredentialsStatus {
-    required string status = 1;
-    optional string ssid = 2;
-    optional string password = 3;
+/**
+ * WifiEnabled - Wi-Fi enable status in the device
+ * Connectivity manager shall send this message after enabling Wi-Fi in the device.
+ */
+message WifiEnabled {
+    required string status = 1;       /* success/fail */
 }
 
+/**
+ * WifiConnect - Connect Wi-Fi in STA mode with home-AP
+ * Connectivity manager shall establish Wi-Fi connection with the input home-AP (when in onboarding mode) on receiving this message.
+ */
+message WifiConnect {
+    optional string ssid     = 1;     /* SSID of the home-AP */
+    optional string password = 2;     /* Passpharase of the home-AP */
+    optional bool   homeap   = 3;     /* home-AP flag (not used anymore) */
+    optional bool   wps      = 4;     /* Connect with a WPS enabled router */
+}
+
+/**
+ * WifiConnecting - Wi-Fi connecting to a router
+ * Connectivity manager shall send this message when establishing connection with a remote AP.
+ */
+message WifiConnecting {
+    optional string ssid = 1;        /* SSID of the router */
+}
+
+/**
+ * WifiConnected - Wi-Fi connected (in STA mode) status
+ * Connectivity manager shall send this message after the establishing Wi-Fi connection with a remote AP.
+ */
+message WifiConnected {
+    optional string ssid   = 1;     /* SSID of the remote AP */
+    optional string status = 2;     /* success/fail */
+    optional int32  freq   = 3;     /* Frequency (in Khz) of the remote AP */
+}
+
+/**
+ * WifiOnboard - (start) Onboard the device with a (new) home-AP
+ * Connectivity manager shall configure the device in onboarding mode on receiving this message.
+ */
+message WifiOnboard {
+    optional string ssid_prefix = 1; /* SSID prefix (appended with the device serial number) for the device onboard Soft-AP */
+}
+
+/**
+ * WifiOnboarding - Onboarding status of the device
+ * Connectivity manager shall send this message after configuring the device in onboarding mode.
+ */
+message WifiOnboarding {
+    required string status = 1;     /* success/fail */
+}
+
+/**
+ * WifiCompleteOnboarding - Complete onboarding with home-AP (once the device got connected with it)
+ * Connectivity manager shall complete the onboarding process on receiving this message.
+ */
+message WifiCompleteOnboarding {
+}
+
+
+/**
+ * WifiOnboarded - Onboarded status of the device
+ * Connectivity manager shall send this message after onboarding the device with a home-AP.
+ */
+message WifiOnboarded {
+    required string status = 1;    /* success/fail */
+    optional string ssid   = 2;    /* SSID of the home-AP */
+}
+
+
+/**
+ * WifiDisable - Disable Wi-Fi in the device
+ * Connectivity manager shall disable Wi-Fi in the device on receiving this message.
+ */
+message WifiDisable {
+}
+
+/**
+ * WifiDisabled - Wi-Fi disabled status in the device
+ * Connectivity manager shall send this message after disabling Wi-Fi in the device.
+ */
+message WifiDisabled {
+    required string status = 1;   /* success/fail */
+}
+
+/**
+ * WifiMlanStartLead - Wi-Fi MLAN lead (Soft-AP) start
+ * Connectivity manager shall start the MLAN Soft-AP (in Soundbar) on receiving this message.
+ */
+message WifiMlanStartLead {
+    optional string ssid_prefix      = 1;  /* SSID prefix for the MLAN Soft-AP (lead) */
+    optional bool   enable_acs       = 2;  /* Enable Automatic Channel Selection in MLAN lead */
+    optional bool   acs_exclude_dfs  = 3;  /* Exclude DFS channels during ACS */
+    optional int32  vht_oper_chwidth = 4;  /* VHT channel bandwidth of MLAN lead */
+}
+
+/**
+ * WifiMlanLeadStarted - Wi-Fi MLAN lead (Soft-AP) start status
+ * Connectivity manager shall send this message after starting the MLAN Soft-AP (in Soundbar) in the device.
+ */
+message WifiMlanLeadStarted {
+    required string   status   = 1;  /* success/fail */
+    optional string   ssid     = 2;  /* SSID of MLAN Soft-AP (lead) */
+    optional string   password = 3;  /* Password of MLAN Soft-AP (lead) */
+}
+
+/**
+ * WifiMlanGetCredentials - Wi-Fi MLAN get credential
+ * Connectivity manager shall send the MLAN Soft-AP (in Soundbar) credentials on receiving this message.
+ */
 message WifiMlanGetCredentials {
 }
 
-message WifiMlanLeadStarted {
-    required string status = 1;
-    optional string ssid = 2;
-    optional string password = 3;
+/**
+ * WifiMlanAPGetCredentialsStatus - Wi-Fi MLAN get credential status
+ * Connectivity manager shall send this message with the MLAN Soft-AP (in Soundbar) credentials in the device.
+ */
+message WifiMlanAPGetCredentialsStatus {
+    required string status    = 1;   /* success/fail */
+    optional string ssid      = 2;   /* MLAN Soft-AP SSID */
+    optional string password  = 3;   /* MLAN Soft-AP password */
 }
 
-message WifiMlanOnboardingStarted {
-    optional string ssid = 1;
-    optional string password = 2;
-    optional string status = 3;
-}
-
+/**
+ * WifiMlanOnboardingStart - Wi-Fi MLAN onboarding start
+ * Connectivity manager shall start the MLAN onboarding (in Soundbar) while onboarding an unconfigured Surround speaker on receiving this message.
+ */
 message WifiMlanOnboardingStart {
-    optional string ssid = 1;
-    optional string password = 2;
+    optional string ssid     = 1;  /* SSID of MLAN onboarding Soft-AP */
+    optional string password = 2;  /* Password of MLAN onboarding Soft-AP */
 }
 
+/**
+ * WifiMlanOnboardingStarted - Wi-Fi MLAN onboarding started status
+ * Connectivity manager shall send this message when the MLAN onboarding (in Soundbar) is started.
+ */
+message WifiMlanOnboardingStarted {
+    optional string ssid     = 1;   /* SSID of MLAN onboardng Soft-AP */
+    optional string password = 2;   /* Password of MLAN onboarding Soft-AP */
+    optional string status   = 3;   /* success/fail */
+}
+
+
+/**
+ * WifiMlanOnboardingStatus - Wi-Fi MLAN onboarding status
+ * Connectivity manager shall send this message with the MLAN onboarding (in Soundbar) status.
+ */
 message WifiMlanOnboardingStatus {
-    required string status = 1;
-    optional string action = 2;
+    required string status = 1;    /* success/fail */
+    optional string action = 2;    /* action when onboarding started */
 }
 
-message WifiMlanOnboardingStopped {
-    required string status = 1;
-}
-
+/**
+ * WifiMlanOnboardingStop - Wi-Fi MLAN onboarding stop
+ * Connectivity manager shall stop the MLAN onboarding mode (in Soundbar) on receiving this message.
+ */
 message WifiMlanOnboardingStop {
 }
 
-message WifiMlanSlaveStarted {
-    required string status = 1;
-    optional string ssid = 2;
+/**
+ * WifiMlanOnboardingStopped - Wi-Fi MLAN onboarding stop status
+ * Connectivity manager shall send this message when the MLAN onboarding (in Soundbar) is stopped.
+ */
+message WifiMlanOnboardingStopped {
+    required string status = 1;    /* success/fail */
 }
 
-message WifiMlanStartLead {
-}
 
+/**
+ * WifiMlanStartSlave - Wi-Fi MLAN slave start
+ * Connectivity manager shall configure the device in MLAN slave mode (in Surround speaker) on receiving this message.
+ */
 message WifiMlanStartSlave {
-    optional string ssid = 1;
-    optional string password = 2;
+    optional string ssid     = 1;   /* SSID of MLAN lead (to connect) */
+    optional string password = 2;   /* password of MLAN lead (to connect) */
 }
 
-message WifiMlanStopped {
-    required string status = 1;
+/**
+ * WifiMlanSlaveStarted - Wi-Fi MLAN slave started status
+ * Connectivity manager shall send this message with MLAN slave (in Surround speaker) status.
+ */
+message WifiMlanSlaveStarted {
+    required string status = 1;    /* success/fail */
+    optional string ssid   = 2;    /* SSID of MLAN lead */
 }
 
+
+/**
+ * WifiMlanStop - Wi-Fi MLAN stop
+ * Connectivity manager shall stop the MLAN mode (lead in Soundbar or slave in Surround speaker) on receiving this message.
+ */
 message WifiMlanStop {
 }
 
-message WifiOnboarded {
-    required string status = 1;
-    optional string ssid = 2;
+/**
+ * WifiMlanStopped - Wi-Fi MLAN stopped status
+ * Connectivity manager shall send this message when the MLAN mode (lead in Soundbar or slave in Surround speaker) is stopped.
+ */
+message WifiMlanStopped {
+    required string status = 1;   /* success/fail */
 }
 
-message WifiOnboarding {
-    required string status = 1;
-}
-
-message WifiOnboard {
-}
-
+/**
+ * WifiScan - Wi-Fi scan
+ * Connectivity manager shall perform Wi-Fi scan on receiving this message.
+ */
 message WifiScan {
 }
 
+/**
+ * WifiScanResults - Wi-Fi scan results
+ * Connectivity manager shall send this message the Wi-Fi scan results.
+ */
 message WifiScanResults {
-    required string status = 1;
+    required string status    = 1;    /* success/fail */
     message ScanResult {
-        optional string ssid = 1;
-        optional string bssid = 2;
-        optional int32 rssi = 3;
-        optional uint32 caps = 4;
-        optional int32 wpa = 5;
+        optional string ssid  = 1;    /* SSID of AP */
+        optional string bssid = 2;    /* BSSID of AP */
+        optional int32  rssi  = 3;    /* RSSI of AP */
+        optional uint32 caps  = 4;    /* BSS capability */
+        optional int32  wpa   = 5;    /* WPA of AP */
     }
     repeated  ScanResult scan_result_list = 2;
+}
+
+/**
+ * WifiError - Wi-Fi error
+ * Connectivity manager shall send this message the Wi-Fi error message (when something goes wrong - unexpected input message for example).
+ */
+message WifiError {
+    required string message = 1;   /* error message */
 }

@@ -61,7 +61,8 @@ message AdkMessage {
     adk.msg.connectivity.WifiMlanOnboardingStop connectivity_wifi_mlanonboardingstop = 24;
     adk.msg.connectivity.WifiMlanStop connectivity_wifi_mlanstop = 25;
     adk.msg.connectivity.WifiMlanStopped connectivity_wifi_mlanstopped = 26;
-    adk.msg.connectivity.WifiConnected connectivity_wifi_connecting = 27;
+    adk.msg.connectivity.WifiConnecting connectivity_wifi_connecting = 27;
+    adk.msg.connectivity.WifiError connectivity_wifi_error = 28;
 
     adk.msg.connectivity.EthernetConnected connectivity_ethernet_connected = 80;
     adk.msg.connectivity.EthernetDisconnected connectivity_ethernet_disconnected = 81;
