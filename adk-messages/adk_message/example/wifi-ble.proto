@@ -30,8 +30,12 @@ syntax = "proto2";
 
 package adk.msg.example;
 
+/* Use this message to request the example Ble WiFi Onboarding Gatt Server to
+ * Start BLE advertising and become connectable.*/
 message WifiBleStartAdvertising {
 }
 
+/* Use this message to request the example Ble WiFi Onboarding Gatt Server to
+ * Stop BLE advertising.*/
 message WifiBleStopAdvertising {
 }
