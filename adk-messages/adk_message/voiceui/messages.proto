@@ -138,3 +138,6 @@ message TapAvs {
 
 message TapQcasr {
 }
+
+message StatusDoNotDisturb {
+}

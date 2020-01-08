@@ -218,6 +218,7 @@ message AdkMessage {
     adk.msg.voiceui.StatusDirectionOfArrival voiceui_status_direction_of_arrival = 1024;
     adk.msg.voiceui.StatusAlert voiceui_status_alert = 1025;
     adk.msg.voiceui.DeleteCredential voiceui_delete_credential = 1026;
+    adk.msg.voiceui.StatusDoNotDisturb voiceui_status_do_not_disturb = 1027;
     
 
     // iotsys group messages
