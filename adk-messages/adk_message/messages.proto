@@ -1,5 +1,5 @@
 /*
- *Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ *Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
  *
  *Redistribution and use in source and binary forms, with or without
  *modification, are permitted provided that the following conditions are
@@ -180,6 +180,7 @@ message AdkMessage {
     adk.msg.audio.BtAptxConnected audio_bt_aptx_connected = 633;
     adk.msg.audio.TrackFastForward audio_track_fast_forward = 634;
     adk.msg.audio.TrackRewind audio_track_rewind = 635;
+    adk.msg.audio.BtControl audio_bt_control = 636;
 
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
