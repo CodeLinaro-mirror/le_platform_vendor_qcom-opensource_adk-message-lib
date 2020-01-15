@@ -1,5 +1,5 @@
 /*
- *Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ *Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
  *
  *Redistribution and use in source and binary forms, with or without
  *modification, are permitted provided that the following conditions are
@@ -133,7 +133,7 @@ message WifiMlanStartLead {
     optional string ssid_prefix      = 1;  /* SSID prefix for the MLAN Soft-AP (lead) */
     optional bool   enable_acs       = 2;  /* Enable Automatic Channel Selection in MLAN lead */
     optional bool   acs_exclude_dfs  = 3;  /* Exclude DFS channels during ACS */
-    optional int32  vht_oper_chwidth = 4;  /* VHT channel bandwidth of MLAN lead */
+    optional int32  vht_oper_chwidth = 4;  /* VHT channel bandwidth(0-20 or 40MHz, 1-80MHz, 2-160MHz, 3-80+80 MHz) of MLAN lead */
 }
 
 /**

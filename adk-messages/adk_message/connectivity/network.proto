@@ -1,5 +1,5 @@
 /*
- *Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ *Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
  *
  *Redistribution and use in source and binary forms, with or without
  *modification, are permitted provided that the following conditions are
@@ -31,18 +31,31 @@ syntax = "proto2";
 
 package adk.msg.connectivity;
 
+/**
+ * EthernetConnected - Ethernet connected indication
+ * Connectivity manager shall send this message when Ethernet cable is connected to the device.
+ */
 message EthernetConnected {
 }
 
+/**
+ * EthernetDisconnected - Ethernet disconnected indication
+ * Connectivity manager shall send this message when Ethernet cable is disconnected from the device.
+ */
 message EthernetDisconnected {
 }
 
-/* This message is for requesting the current network (wifi/Ethernet) information managed by ADK */
+/**
+ * GetNetworkInfo - Get the current network state managed by Connectivity Manager
+ */
 message GetNetworkInfo {
 }
 
-/* This message is sent by ADK connectivity manager when there's a change in the network (wifi/Ethernet) parameters or
- * when requested (connectivity_get_network_info) by any application */
+/**
+ * NetworkInfo - Network information managed by Connectivity Manager
+ * Connectivity manager shall send this message when there's a change in the network (wifi/Ethernet) parameters or
+ * when requested by any other application (by sending GetNetworkInfo)
+ */
 message NetworkInfo {
     message HomeConnection {
         optional string  connectivity    =  1;   /* ethernet/wifi/disabled */
