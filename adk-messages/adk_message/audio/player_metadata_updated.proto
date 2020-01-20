@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message PlayerMetadataUpdated {
-    optional string player = 1;
-    optional string player_name = 2;
-}

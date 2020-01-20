@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.connectivity;
-
-// Message used to change the bluetooth adapter's name
-message BtSetName{
-  required string name = 1; // Paramater that specifies the adapter's new name
-}

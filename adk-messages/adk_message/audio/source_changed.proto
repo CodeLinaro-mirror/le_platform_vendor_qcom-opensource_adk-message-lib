@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message SourceChanged {
-    optional bool set = 1;
-}

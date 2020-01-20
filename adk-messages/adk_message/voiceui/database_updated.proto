@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.voiceui;
-
-message DatabaseUpdated {
-optional string key = 1;
-  }
-

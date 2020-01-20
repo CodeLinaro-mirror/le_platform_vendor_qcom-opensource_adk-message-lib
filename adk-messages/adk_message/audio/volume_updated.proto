@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message VolumeUpdated {
-	required double volume = 1;
-}

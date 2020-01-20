@@ -1,0 +1,275 @@
+/*
+ *Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are
+ *met:
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following
+ *      disclaimer in the documentation and/or other materials provided
+ *      with the distribution.
+ *    * Neither the name of The Linux Foundation nor the names of its
+ *      contributors may be used to endorse or promote products derived
+ *      from this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+ *WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+ *MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+ *ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+ *BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ *CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ *SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+ *BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+ *OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+ *IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+/**
+ * BtEnable - Enable Bluetooth in the device
+ * Connectivity manager shall enable Bluetooth in the device on receiving this message.
+ */
+message BtEnable {
+}
+
+/**
+ * BtEnabled - Bluetooth enable status in the device
+ * Connectivity manager shall send this message after enabling Bluetooth in the device.
+ */
+message BtEnabled {
+    required string status = 1;   /* success/fail */
+}
+
+/**
+ * BtPair - Establish Bluetooth pairing with the input peer device
+ * Connectivity manager shall establish pairing with the input Bluetooth device on receiving this message.
+ */
+message BtPair {
+    required string address = 1;  /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtPaired - Bluetooth paired status in the device
+ * Connectivity manager shall send this message after pairing Bluetooth in the device.
+ */
+message BtPaired {
+    optional string address = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string name    = 2;     /* Peer Bluetooth device name    */
+}
+
+/**
+ * BtClearPairedList - Clear Bluetooth paired list
+ * Connectivity manager shall clear the Bluetooth paired list on receiving this message.
+ */
+message BtClearPairedList {
+}
+
+/**
+ * BtClearPairedListStatus - Clear Bluetooth paired list status
+ * Connectivity manager shall send this message after clearing the Bluetooth paired list.
+ */
+message BtClearPairedListStatus {
+    required string status = 1;       /* success/fail */
+}
+
+/**
+ * BtConnect - Establish Bluetooth connection
+ * Connectivity manager shall establish Bluetooth connection (of the supported and matching profiles) on receiving this message.
+ */
+message BtConnect {
+    optional string address = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format.*/
+                                     /* If no address is specified then Connectivity Manager shall try to establish the connection with
+                                      * the last connected device. */
+}
+
+/**
+ * BtConnected - Bluetooth connect status
+ * Connectivity manager shall send this message after establishing the Bluetooth connection or when the connection is initiated by the peer device.
+ */
+message BtConnected {
+    required string address = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtDisconnect - Disconnect Bluetooth link
+ * Connectivity manager shall disconnect Bluetooth link with the input address on receiving this message.
+ */
+message BtDisconnect {
+    optional string address = 1;    /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+                                    /* Connectivity Manager will disconnect from the currently connected device if no address is provided.*/
+}
+
+/**
+ * BtDisconnected - Bluetooth disconnect status
+ * Connectivity manager shall send this message after the Bluetooth link is disconnected either by the local device/remote device/link loss.
+ */
+message BtDisconnected {
+    required string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtSetDiscoverable - Set the Bluetooth device as discoverable
+ * Connectivity manager shall configure the Bluetooth device as discoverable on receiving this message.
+ */
+message BtSetDiscoverable {
+    required int32 timeout = 1;   /* timeout (in seconds) for Bluetooth discoverable mode. */
+                                  /* If the value is zero then the device shall be always discoverable. */
+}
+
+/**
+ * BtExitDiscoverable - Exit Bluetooth discoverable mode
+ * Connectivity manager shall exit the Bluetooth discoverable mode on receiving this message.
+ */
+message BtExitDiscoverable {
+}
+
+/**
+ * BtDiscoverable - Bluetooth discoverable status
+ * Connectivity manager shall send this message when Bluetooth discoverable status changes.
+ */
+message BtDiscoverable {
+    required string status = 1;    /* success/fail */
+}
+
+/**
+ * BtScanStart - Bluetooth scan start
+ * Connectivity manager shall start Bluetooth scan on receiving this message.
+ */
+message BtScanStart {
+}
+
+/**
+ * BtScanResult - Bluetooth scan result
+ * Connectivity manager shall send this message with the Bluetooth scan result (one for each device).
+ */
+message BtScanResult {
+    optional string address = 1;    /* address of the Bluetooth device in xx:xx:xx:xx:xx format */
+    optional string name    = 2;    /* name of the device */
+}
+
+/**
+ * BtScanStop - Stop Bluetooth scan
+ * Connectivity manager shall stop Bluetooth scan on receiving this message.
+ */
+message BtScanStop {
+}
+
+/**
+ * BtScanStopped - Bluetooth scan stopped
+ * Connectivity manager shall send this message when Bluetooth scan is stopped.
+ */
+message BtScanStopped {
+    required string status = 1;    /* success/fail */
+}
+
+/**
+ * BtGetPairedList - Bluetooth get paired list
+ * Connectivity manager shall return the Bluetooth paired list on receiving this message.
+ */
+message BtGetPairedList {
+}
+
+/**
+ * BtPairList - Bluetooth paired list
+ * Connectivity manager shall send this message with the list of remote devices paired.
+ */
+message BtPairList {
+    message PairList {
+        optional string address     = 1;     /* Bluetooth device address in xx:xx:xx:xx:xx format */
+        optional string name        = 2;     /* Bluetooth device name */
+        optional bool connected     = 3;     /* connected flag */
+    }
+    repeated  PairList bt_pair_list = 1;     /* above items repeated */
+}
+
+/**
+ * BtUnpair - Unpair the Bluetooth device
+ * Connectivity manager shall initiate Bluetooth unpair with the requested device on receiving this message.
+ */
+message BtUnpair {
+    required string address = 1;            /* Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtUnpaired - Unpair status message
+ * Connectivity manager shall send this message after unpairing the Bluetooth device.
+ */
+message BtUnpaired {
+    optional string address = 1;           /* Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string name    = 2;           /* Bluetooth device name */
+}
+
+/**
+ * BtGetName -  Bluetooth Get name
+ * Connectivity manager shall return the local Bluetooth name (in BtName message) on receiving this message.
+ */
+message BtGetName {
+}
+
+/**
+ * BtSetName-  Bluetooth set name
+ * Connectivity manager shall set the local Bluetooth device name.
+ */
+message BtSetName {
+    required string name = 1;     /* New Bluetooth device name */
+}
+
+/**
+ * BtName -  Bluetooth name
+ * Connectivity manager shall send this message with the local Bluetooth name.
+ */
+message BtName {
+    required string name    = 1;      /* Bluetooth device name */
+    optional string address = 2;      /* Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtDisable - Disable Bluetooth in the device
+ * Connectivity manager shall disable Bluetooth in the device on receiving this message.
+ */
+message BtDisable {
+}
+
+/**
+ * BtDisabled - Bluetooth disabled status message
+ * Connectivity manager shall send this message after disabling Bluetooth in the device.
+ */
+message BtDisabled {
+    required string status = 1;      /* success/fail */
+}
+
+/**
+ * BtErrorResponse - Bluetooth error message
+ * Connectivity manager shall send this message when something goes wrong in Bluetooth.
+ */
+message BtErrorResponse {
+    required string status  = 1;     /* message */
+    optional string address = 2;     /* Bluetooth address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtGetState - Get the Bluetooth state in the device
+ * Connectivity manager shall return the state of Bluetooth in the device on receiving this message.
+ */
+message BtGetState {
+}
+
+/**
+ * BtState - state of local Bluetooth device
+ * Connectivity manager shall send this message with the state of the Bluetooth in the device.
+ */
+message BtState {
+    required string    status          = 1;       /* enabled/disabled */
+    optional bool      discoverable    = 2;       /* discoverable status */
+    optional bool      connectable     = 3;       /* connectable status */
+    optional bool      discovering     = 4;       /* discovering status */
+    optional bool      connecting      = 5;       /* connecting status */
+    optional int32     connected_count = 6;       /* count of number of remote BT devices connected */
+}
+

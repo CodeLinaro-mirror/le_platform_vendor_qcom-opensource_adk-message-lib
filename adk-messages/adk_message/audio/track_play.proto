@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message TrackPlay {
-optional string track_play = 1;
-}

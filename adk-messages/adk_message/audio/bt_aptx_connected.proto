@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message BtAptxConnected {
-    optional string role = 1;
-    optional string type = 2;
-}

@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.connectivity;
-
-// Message to retrieve the bluetooth adapter's name
-// Returns a BtName message
-message BtGetName{
-}

@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message SourceSelect {
-optional string source_name = 1;
-}

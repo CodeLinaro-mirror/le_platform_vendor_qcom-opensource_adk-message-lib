@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.ipc.msg.button;
-
-message Released {
-    required string button = 1;
-  }
-

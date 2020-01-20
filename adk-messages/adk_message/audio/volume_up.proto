@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message VolumeUp {
-	required double step = 1;
-}

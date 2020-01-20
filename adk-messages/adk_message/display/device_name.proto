@@ -1,8 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.display;
-
-message DeviceName {
-required string name = 1;   // name of the device to be displayed
-}
-

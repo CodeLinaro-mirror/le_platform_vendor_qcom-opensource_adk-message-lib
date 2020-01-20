@@ -1,7 +1,0 @@
-syntax = "proto2";
- 
-package adk.msg.connectivity;
- 
-message ZigbeeJoinNetwork {
-    optional bool set = 1;
-}

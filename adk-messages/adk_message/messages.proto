@@ -1,3 +1,32 @@
+/*
+ *Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are
+ *met:
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following
+ *      disclaimer in the documentation and/or other materials provided
+ *      with the distribution.
+ *    * Neither the name of The Linux Foundation nor the names of its
+ *      contributors may be used to endorse or promote products derived
+ *      from this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+ *WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+ *MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+ *ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+ *BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ *CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ *SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+ *BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+ *OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+ *IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 syntax = "proto2";
 
 package adk.msg;
@@ -32,7 +61,8 @@ message AdkMessage {
     adk.msg.connectivity.WifiMlanOnboardingStop connectivity_wifi_mlanonboardingstop = 24;
     adk.msg.connectivity.WifiMlanStop connectivity_wifi_mlanstop = 25;
     adk.msg.connectivity.WifiMlanStopped connectivity_wifi_mlanstopped = 26;
-    adk.msg.connectivity.WifiConnected connectivity_wifi_connecting = 27;
+    adk.msg.connectivity.WifiConnecting connectivity_wifi_connecting = 27;
+    adk.msg.connectivity.WifiError connectivity_wifi_error = 28;
 
     adk.msg.connectivity.EthernetConnected connectivity_ethernet_connected = 80;
     adk.msg.connectivity.EthernetDisconnected connectivity_ethernet_disconnected = 81;
@@ -71,7 +101,6 @@ message AdkMessage {
     adk.msg.connectivity.BtSetName connectivity_bt_setname = 127;
     adk.msg.connectivity.BtName connectivity_bt_name = 128;
 
-    
     // connectivity zigbee group messages
     adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
     adk.msg.connectivity.ZigbeeEnabled connectivity_zigbee_enabled = 151;
@@ -112,7 +141,7 @@ message AdkMessage {
     adk.msg.button.Pressed button_pressed = 400;
     adk.msg.button.LongPressed button_long_pressed = 401;
     adk.msg.button.VeryLongPressed button_very_long_pressed = 402;
-    adk.ipc.msg.button.Released button_released = 403;
+    adk.msg.button.Released button_released = 403;
 
     // audio group messages
     adk.msg.audio.VolumeUp audio_volume_up = 600;
@@ -151,6 +180,7 @@ message AdkMessage {
     adk.msg.audio.BtAptxConnected audio_bt_aptx_connected = 633;
     adk.msg.audio.TrackFastForward audio_track_fast_forward = 634;
     adk.msg.audio.TrackRewind audio_track_rewind = 635;
+    adk.msg.audio.BtControl audio_bt_control = 636;
 
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
@@ -189,6 +219,7 @@ message AdkMessage {
     adk.msg.voiceui.StatusDirectionOfArrival voiceui_status_direction_of_arrival = 1024;
     adk.msg.voiceui.StatusAlert voiceui_status_alert = 1025;
     adk.msg.voiceui.DeleteCredential voiceui_delete_credential = 1026;
+    adk.msg.voiceui.StatusDoNotDisturb voiceui_status_do_not_disturb = 1027;
     
 
     // iotsys group messages
@@ -207,7 +238,14 @@ message AdkMessage {
     adk.msg.system.LowLatencyModeDisable  system_low_latency_mode_disable  = 1604;
     adk.msg.system.LowLatencyModeDisabled system_low_latency_mode_disabled = 1605;
 
-    // add your new group here
-    // adk.msg. = 1800;
+    // example group messages
+    adk.msg.example.WifiBleStartAdvertising example_wifi_ble_start_advertising = 1800;
+    adk.msg.example.WifiBleStopAdvertising example_wifi_ble_stop_advertising = 1801;
+
+    // Internal ADK messages to be added here
+    // adk.msg. = 2000;
+
+    // Reserved block for Vendor Specific Messages from 8000 to 9999 inclusive
+    // adk.msg.vendor. = 8000
   }
 }

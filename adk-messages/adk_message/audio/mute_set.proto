@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message MuteSet {
-    required bool mute = 1;
-}

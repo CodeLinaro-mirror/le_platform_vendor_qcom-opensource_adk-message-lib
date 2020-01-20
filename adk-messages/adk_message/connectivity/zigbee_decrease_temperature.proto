@@ -1,8 +1,0 @@
-
-syntax = "proto2";
-
-package adk.msg.connectivity;
-
-message ZigbeeDecreaseTemperature{
-  required string name = 1; // The device name to change the on off state
-}

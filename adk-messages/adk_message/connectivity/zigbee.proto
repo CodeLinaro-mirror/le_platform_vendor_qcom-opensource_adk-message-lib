@@ -1,0 +1,156 @@
+/*
+ *Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are
+ *met:
+ *    * Redistributions of source code must retain the above copyright
+ *      notice, this list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above
+ *      copyright notice, this list of conditions and the following
+ *      disclaimer in the documentation and/or other materials provided
+ *      with the distribution.
+ *    * Neither the name of The Linux Foundation nor the names of its
+ *      contributors may be used to endorse or promote products derived
+ *      from this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+ *WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+ *MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+ *ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+ *BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ *CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ *SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+ *BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+ *OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+ *IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+syntax = "proto2";
+
+package adk.msg.connectivity;
+
+message ZigbeeAllowDeviceJoining {
+    required uint32 duration = 1; // The duration in seconds to allow joining for. This value will be concatenated to a uint8. i.e. any value greater will be set to 255.
+}
+
+message ZigbeeCoordinatorStatus {
+    optional string status = 1;
+}
+
+message ZigbeeDecreaseTemperature {
+    required string name = 1; // The device name to change the on off state
+}
+
+message ZigbeeDeviceJoiningStopped {
+}
+
+message ZigbeeDeviceList {
+    message Device {
+        optional string name = 1;
+        required uint64 device_identifier = 2;
+        enum AddressMode {
+            NONE             = 0; // < Indicates no address is present.
+            GROUP            = 1; // < Indicates a 16-bit group address is used.
+            SHORT_ADDRESS    = 2; // < Indicates a 16-bit short address is used.
+            EXTENDED_ADDRESS = 3; // < Indicates a 64-bit extended address is used.
+        }
+        optional AddressMode address_mode = 3 [default = NONE];
+        optional uint32 ShortAddress = 4; // Short or group address. 16 bit
+        optional uint64 ExtendedAddress = 5; // Extended address.
+        optional string device_type = 7;
+    }
+    repeated Device device_list = 1;
+}
+
+message ZigbeeDeviceOnOffStateChanged {
+    required bool status= 1; // The group name to change the on off state
+    required bool state = 2; // The device state to change. true = on, false = off
+}
+
+message ZigbeeDeviceTemperatureChanged {
+    required bool status= 1; // The group name to change the on off state
+    required int32 temperature = 2; // The change in temperature in 0.01C. This value will be concatenated to an int16.
+}
+
+message ZigbeeDeviceTemperatureDecreased {
+    required bool status= 1; // The group name to change the on off state
+}
+
+message ZigbeeDeviceTemperatureIncreased {
+    required bool status= 1; // The group name to change the on off state
+}
+
+message ZigbeeDisabled {
+    required bool status = 1;
+}
+
+message ZigbeeDisable {
+}
+
+message ZigbeeEnabled {
+    required bool status = 1;
+}
+
+message ZigbeeEnable {
+}
+
+message ZigbeeError {
+    optional string status = 1;
+}
+
+message ZigbeeFormNetwork {
+}
+
+message ZigbeeGetAdapterState {
+}
+
+message ZigbeeGetCoordinatorStatus {
+}
+
+message ZigbeeGroupOnOffStateChanged {
+    required string group = 1; // The group name to change the on off state
+    required bool state = 2; // The device state to change. true = on, false = off
+    optional string device_type = 4 [default = "universal"]; // The type of device to change
+}
+
+message ZigbeeIncreaseTemperature {
+    required string name = 1; // The device name to change the temperature on
+}
+
+message ZigbeeJoinNetwork {
+}
+
+message ZigbeeNetworkFormed {
+    required bool status = 1;
+    optional int32 channel = 2;
+}
+
+message ZigbeeNetworkJoined {
+    required bool status = 1;
+}
+
+message ZigbeeRequestDeviceList {
+}
+
+message ZigbeeSetDeviceName {
+    required uint64 device_identifier = 1; // the id of the device to set the name for
+    required string name = 2;
+}
+
+message ZigbeeSetDeviceOnOffState {
+    required string name = 1; // The group name to change the on off state
+    required bool state = 2; // The device state to change. true = on, false = off
+}
+
+message ZigbeeSetDeviceTemperature {
+    required string name = 1; // The group name to change the on off state
+    required int32 temperature = 2; // The change in temperature in 0.01C. This value will be concatenated to an int16.
+}
+
+message ZigbeeSetGroupOnOffState {
+    required string group = 1; // The group name to change the on off state
+    required bool state = 2; // The device state to change. true = on, false = off
+    optional string device_type = 4 [default = "universal"]; // The type of device to change
+}

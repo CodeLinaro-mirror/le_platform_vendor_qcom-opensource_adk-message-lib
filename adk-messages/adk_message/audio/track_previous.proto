@@ -1,7 +1,0 @@
-syntax = "proto2";
-
-package adk.msg.audio;
-
-message TrackPrevious {
-optional bool set = 1;
-}
