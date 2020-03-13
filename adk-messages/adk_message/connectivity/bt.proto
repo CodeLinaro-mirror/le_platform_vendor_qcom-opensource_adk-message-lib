@@ -255,6 +255,7 @@ message BtDisabled {
 message BtErrorResponse {
     required string status  = 1;     /* message */
     optional string address = 2;     /* Bluetooth address in xx:xx:xx:xx:xx format */
+    optional string command = 3;     /* Command which caused this error or status response */
 }
 
 /**
