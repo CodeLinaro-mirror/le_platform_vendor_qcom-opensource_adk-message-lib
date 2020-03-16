@@ -94,6 +94,10 @@ message BtConnect {
  */
 message BtConnected {
     required string address = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    message UUIDs {
+       optional string uuid = 1;     /* Provides the remote UUID for the connected profile(s) */
+    }
+    repeated UUIDs remote_uuids = 2;  /* List of connected remote UUIDs */
 }
 
 /**
@@ -251,6 +255,7 @@ message BtDisabled {
 message BtErrorResponse {
     required string status  = 1;     /* message */
     optional string address = 2;     /* Bluetooth address in xx:xx:xx:xx:xx format */
+    optional string command = 3;     /* Command which caused this error or status response */
 }
 
 /**
