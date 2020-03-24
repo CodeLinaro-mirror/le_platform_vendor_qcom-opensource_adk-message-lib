@@ -31,6 +31,10 @@ syntax = "proto2";
 
 package adk.msg.button;
 
+message LongHold {
+    required string button = 1;
+}
+
 message LongPressed {
     required string button = 1;
 }
@@ -44,6 +48,10 @@ message Released {
     required string button = 1;
 }
 
+message VeryLongHold {
+    required string button = 1;
+}
+
 message VeryLongPressed {
     required string button = 1;
-  }
+}
