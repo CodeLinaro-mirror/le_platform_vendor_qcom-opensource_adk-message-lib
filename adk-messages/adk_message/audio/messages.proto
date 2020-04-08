@@ -31,9 +31,9 @@ syntax = "proto2";
 
 package adk.msg.audio;
 
-message BtAptxConnected {
-    optional string role = 1;
-    optional string type = 2;
+message BtConnectedCodecInfo{
+    required string profile = 1;
+    required string codec = 2;
 }
 
 message BtControl {
