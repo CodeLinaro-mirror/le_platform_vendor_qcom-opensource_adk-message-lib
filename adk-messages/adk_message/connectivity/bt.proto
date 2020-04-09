@@ -51,7 +51,9 @@ message BtEnabled {
  * Connectivity manager shall establish pairing with the input Bluetooth device on receiving this message.
  */
 message BtPair {
-    required string address = 1;  /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    required string address       = 1;  /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional bool no_auto_connect = 2;  /* Flag that if present and set to True, disables the automatic
+                                         * profile connection that normally takes place after pairing. */
 }
 
 /**
