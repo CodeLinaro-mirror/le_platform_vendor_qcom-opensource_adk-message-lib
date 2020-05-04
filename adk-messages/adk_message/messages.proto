@@ -142,6 +142,8 @@ message AdkMessage {
     adk.msg.button.LongPressed button_long_pressed = 401;
     adk.msg.button.VeryLongPressed button_very_long_pressed = 402;
     adk.msg.button.Released button_released = 403;
+    adk.msg.button.LongHold button_long_hold = 404;
+    adk.msg.button.VeryLongHold button_very_long_hold = 405;
 
     // audio group messages
     adk.msg.audio.VolumeUp audio_volume_up = 600;
@@ -177,7 +179,7 @@ message AdkMessage {
     adk.msg.audio.ReverbPresetPrev audio_reverb_preset_prev = 630;
     adk.msg.audio.ReverbPresetSet audio_reverb_preset_set = 631;
     adk.msg.audio.ReverbPresetUpdated audio_reverb_preset_updated = 632;
-    adk.msg.audio.BtAptxConnected audio_bt_aptx_connected = 633;
+    adk.msg.audio.BtConnectedCodecInfo audio_bt_connected_codec_info = 633;
     adk.msg.audio.TrackFastForward audio_track_fast_forward = 634;
     adk.msg.audio.TrackRewind audio_track_rewind = 635;
     adk.msg.audio.BtControl audio_bt_control = 636;
