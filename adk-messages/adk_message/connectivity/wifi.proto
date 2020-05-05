@@ -31,6 +31,14 @@ syntax = "proto2";
 
 package adk.msg.connectivity;
 
+/**
+ * ApMode - Soft-AP modes in connectivity manager to which the message is applicable.
+ */
+enum ApMode {
+  ONBOARD_AP = 1;   // Onboard AP mode
+  MLAN_AP    = 2;   // MLAN AP mode
+  ALL_MODES  = 3;   // Apply to all the supported AP modes
+ }
 
 /**
  * WifiEnable - Enable Wi-Fi in the device
@@ -82,6 +90,61 @@ message WifiConnected {
  */
 message WifiOnboard {
     optional string ssid_prefix = 1; /* SSID prefix (appended with the device serial number) for the device onboard Soft-AP */
+    optional bool   enable_wps  = 2; /* Enable WPS mode in onboard Soft-AP  */
+}
+
+/**
+ * WifiAddBeaconVendorIE - Add the input vendor IE in Soft-AP mode (onboard/MLAN) beacon frames when the AP mode is enabled next time
+ * Connectivity manager shall add the input IE in onboard/MLAN Soft-AP beacon frames.
+ */
+message WifiAddBeaconVendorIE {
+    required ApMode  ap_mode = 1; /* AP mode to be applied */
+    repeated string  payload = 2; /* AP Vendor IE payload (oui+data) in octet hex string format */
+}
+
+/**
+ * WifiRemoveVendorIE - Remove the input vendor IE in Soft-AP mode (onboard/MLAN) beacon frames when the AP mode is enabled next time
+ * Connectivity manager shall remove the input IE in onboard/MLAN Soft-AP beacon frames.
+ */
+message WifiRemoveBeaconVendorIE {
+    required ApMode ap_mode = 1; /* AP mode to be applied */
+    repeated string payload = 2; /* AP Vendor IE payload (oui+data) in octet hex string format */
+}
+
+/**
+ * WifiAddedBeaconVendorIE - Added the input vendor IE in Soft-AP mode (onboard/MLAN) beacon frames when the AP mode is enabled next time
+ * Connectivity manager shall send this message after adding the input IE in onboard/MLAN Soft-AP beacon frames.
+ */
+message WifiAddedBeaconVendorIE {
+    required string  status  = 1; /* success/fail */
+    optional string  payload = 2; /* AP Vendor IE payload (oui+data) in octet hex string format. Empty string means adding all the other payload succeeded/failed */
+}
+
+/**
+ * WifiRemovedBeaconVendorIE - Removed the input vendor IE in Soft-AP mode (onboard/MLAN) beacon frames when the AP mode is enabled next time
+ * Connectivity manager shall send this message after removing the input IE in onboard/MLAN Soft-AP beacon frames.
+ */
+message WifiRemovedBeaconVendorIE {
+    required string  status  = 1; /* success/fail */
+}
+
+/**
+ * WifiGetStaVendorIEs - Get the vendor IEs from the received beacon frames when the device is connected in station mode.
+ */
+
+/**
+ * WifiGetStaVendorIEs - Get the vendor IEs from the received beacon frames when the device is connected in station mode.
+ */
+message WifiGetStaVendorIEs {
+}
+
+/**
+ * WifiStaVendorIEs - Vendor IEs from the received beacon frames when the device is connected in station mode
+ * Connectivity manager shall pass all the vendor IEs read from the received beacon frames in this message.
+ */
+message WifiStaVendorIEs {
+    required string status  = 1;   /* success/fail */
+    repeated string payload = 2;   /* Vendor IE payload (oui+data in octet hex string format) received in beacon frames */
 }
 
 /**
@@ -89,7 +152,8 @@ message WifiOnboard {
  * Connectivity manager shall send this message after configuring the device in onboarding mode.
  */
 message WifiOnboarding {
-    required string status = 1;     /* success/fail */
+    required string status       = 1; /* success/fail */
+    optional bool   wps_enabled  = 2; /* Flag to indicate whether Onboard Soft-AP is enabled in WPS mode or not */
 }
 
 /**
@@ -170,6 +234,7 @@ message WifiMlanAPGetCredentialsStatus {
 message WifiMlanOnboardingStart {
     optional string ssid     = 1;  /* SSID of MLAN onboarding Soft-AP */
     optional string password = 2;  /* Password of MLAN onboarding Soft-AP */
+    optional bool   wps      = 3;  /* Connect with a WPS enabled Soft-AP */
 }
 
 /**
