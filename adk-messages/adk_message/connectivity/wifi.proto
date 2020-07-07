@@ -38,7 +38,7 @@ enum ApMode {
   ONBOARD_AP = 1;   // Onboard AP mode
   MLAN_AP    = 2;   // MLAN AP mode
   ALL_MODES  = 3;   // Apply to all the supported AP modes
- }
+}
 
 /**
  * WifiEnable - Enable Wi-Fi in the device
@@ -58,12 +58,20 @@ message WifiEnabled {
 /**
  * WifiConnect - Connect Wi-Fi in STA mode with home-AP
  * Connectivity manager shall establish Wi-Fi connection with the input home-AP (when in onboarding mode) on receiving this message.
+ * key_mgmt - list of accepted authenticated key management protocols
+ * NONE     // WPA is not used; plaintext
+ * WEP      // static WEP
+ * WPA-PSK  // WPA pre-shared key
+ * WPA2-PSK // WPA 2 Pre-Shared Key
+ * WPA3 // Simultaneous authentication of equals; pre-shared key/password -based
+ *                  authentication; a.k.a. WPA3-Personal
  */
 message WifiConnect {
-    optional string ssid     = 1;     /* SSID of the home-AP */
-    optional string password = 2;     /* Passpharase of the home-AP */
-    optional bool   homeap   = 3;     /* home-AP flag (not used anymore) */
-    optional bool   wps      = 4;     /* Connect with a WPS enabled router */
+    optional string       ssid          = 1;     /* SSID of the home-AP */
+    optional string       password      = 2;     /* Passpharase of the home-AP */
+    optional bool         homeap        = 3;     /* home-AP flag (not used anymore) */
+    optional bool         wps           = 4;     /* Connect with a WPS enabled router */
+    optional string       key_mgmt      = 5;     /* Encription used for wifi connection */
 }
 
 /**
