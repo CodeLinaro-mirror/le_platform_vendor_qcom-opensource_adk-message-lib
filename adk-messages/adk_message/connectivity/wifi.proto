@@ -89,8 +89,16 @@ message WifiConnected {
  * Connectivity manager shall configure the device in onboarding mode on receiving this message.
  */
 message WifiOnboard {
-    optional string ssid_prefix = 1; /* SSID prefix (appended with the device serial number) for the device onboard Soft-AP */
-    optional bool   enable_wps  = 2; /* Enable WPS mode in onboard Soft-AP  */
+    optional string ssid_prefix     = 1; /* SSID prefix (appended with the device serial number) for the device onboard Soft-AP */
+    optional bool   enable_wps      = 2; /* Enable WPS mode in onboard Soft-AP  */
+    optional int32  wps_timeout_sec = 3; /* WPS enable timeout in seconds (how long WPS is to be enabled in AP) */
+}
+
+/**
+ * WifiOnboardAbort - Abort the current onboarding in the device
+ * Connectivity manager shall abort an ongoing onboarding and reconfigure Wi-Fi to the previous/default state on receiving this message.
+ */
+message WifiOnboardAbort {
 }
 
 /**
