@@ -107,6 +107,22 @@ message AdkMessage {
     adk.msg.connectivity.BtGetName connectivity_bt_getname = 126;
     adk.msg.connectivity.BtSetName connectivity_bt_setname = 127;
     adk.msg.connectivity.BtName connectivity_bt_name = 128;
+    adk.msg.connectivity.BtHfpConnect connectivity_bt_hfp_connect = 129;
+    adk.msg.connectivity.BtHfpConnected connectivity_bt_hfp_connected = 130;
+    adk.msg.connectivity.BtHfpDisconnect connectivity_bt_hfp_disconnect = 131;
+    adk.msg.connectivity.BtHfpDisconnected connectivity_bt_hfp_disconnected = 132;
+    adk.msg.connectivity.BtHfpDialNumber connectivity_bt_hfp_dial_number = 133;
+    adk.msg.connectivity.BtHfpCLINumber connectivity_bt_hfp_cli_number = 134;
+    adk.msg.connectivity.BtHfpAnswerVoiceCall connectivity_bt_hfp_answer_voice_call = 135;
+    adk.msg.connectivity.BtHfpEndVoiceCall connectivity_bt_hfp_end_voice_call = 136;
+    adk.msg.connectivity.BtHfpVoiceCallEnded connectivity_bt_hfp_voice_call_ended = 137;
+    adk.msg.connectivity.BtHfpVoiceCallDialling connectivity_bt_hfp_voice_call_dialling = 138;
+    adk.msg.connectivity.BtHfpVoiceCallAlerting connectivity_bt_hfp_voice_call_alerting = 139;
+    adk.msg.connectivity.BtHfpVoiceCallActive connectivity_bt_hfp_voice_call_active = 140;
+    adk.msg.connectivity.BtHfpVoiceCallIncoming connectivity_bt_hfp_voice_call_incoming = 141;
+    adk.msg.connectivity.BtHfpVoiceCallDisconnected connectivity_bt_hfp_voice_call_disconnected = 142;
+    // adk.msg.connectivity.BtHfpVoiceCallHeld connectivity_bt_hfp_voice_call_held = 143;        // reserved
+    // adk.msg.connectivity.BtHfpVoiceCallWaiting connectivity_bt_hfp_voice_call_waiting = 144;  // reserved
 
     // connectivity zigbee group messages
     adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
@@ -190,6 +206,8 @@ message AdkMessage {
     adk.msg.audio.TrackFastForward audio_track_fast_forward = 634;
     adk.msg.audio.TrackRewind audio_track_rewind = 635;
     adk.msg.audio.BtControl audio_bt_control = 636;
+    adk.msg.audio.RingtonePlay audio_ringtone_play = 637;
+    adk.msg.audio.RingtoneStop audio_ringtone_stop = 638;
 
     // allplay group messages
     adk.msg.allplay.Play allplay_play = 800;
