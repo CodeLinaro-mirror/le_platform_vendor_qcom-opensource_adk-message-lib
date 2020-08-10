@@ -69,6 +69,7 @@ message AdkMessage {
     adk.msg.connectivity.WifiRemovedBeaconVendorIE connectivity_wifi_removed_beacon_vendor_ie = 32;
     adk.msg.connectivity.WifiStaVendorIEs connectivity_wifi_sta_vendor_ies = 33;
     adk.msg.connectivity.WifiGetStaVendorIEs connectivity_wifi_get_sta_vendor_ies = 34;
+    adk.msg.connectivity.WifiOnboardAbort connectivity_wifi_onboard_abort = 35;
 
     adk.msg.connectivity.EthernetConnected connectivity_ethernet_connected = 80;
     adk.msg.connectivity.EthernetDisconnected connectivity_ethernet_disconnected = 81;
