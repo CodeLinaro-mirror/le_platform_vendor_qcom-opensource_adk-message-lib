@@ -14,7 +14,6 @@ target_link_libraries(
 target_include_directories(
   adk-message-service PUBLIC
   ${PROJECT_SOURCE_DIR}/include
-  ${DBUSCPP_INCLUDE_DIRS}
   ${ADK_MESSAGES_INCLUDE_DIRS}
 )
 

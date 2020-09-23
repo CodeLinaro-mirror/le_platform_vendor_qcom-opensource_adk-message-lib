@@ -12,7 +12,7 @@ find_package(Protobuf REQUIRED)
 find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
 
-pkg_check_modules(DBUSCPP dbus-cpp>=5.0 REQUIRED)
+pkg_check_modules(SDBUSCPP sdbus-c++>=0.8 REQUIRED)
 pkg_check_modules(ADK_MESSAGE_SERVICE adk-message-service REQUIRED)
 pkg_check_modules(PROCESS_CPP process-cpp)
 
@@ -24,14 +24,13 @@ add_executable (
 target_link_libraries (
   ${PROJECT_NAME}
   ${CMAKE_THREAD_LIBS_INIT}
-  ${DBUSCPP_LIBRARIES}
+  ${SDBUSCPP_LIBRARIES}
   ${ADK_MESSAGE_SERVICE_LIBRARIES}
-  ${PROCESS_CPP_LIBRARIES}
 )
 
 target_include_directories (
   ${PROJECT_NAME} PUBLIC
-  ${DBUSCPP_INCLUDE_DIRS}
+  ${SDBUSCPP_INCLUDE_DIRS}
 )
 
 install(

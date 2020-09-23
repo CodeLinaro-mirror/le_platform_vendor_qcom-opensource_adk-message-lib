@@ -8,7 +8,7 @@ target_include_directories(
   adk-message-service-unit-tests PUBLIC
   ${PROJECT_SOURCE_DIR}/include
   ${PROJECT_SOURCE_DIR}/src
-  ${DBUSCPP_INCLUDE_DIRS}
+  ${SDBUSCPP_INCLUDE_DIRS}
   ${ADK_MESSAGES_INCLUDE_DIRS}
 )
 target_link_libraries(

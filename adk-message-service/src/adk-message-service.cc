@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2018, The Linux Foundation. All rights reserved.
+Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -29,17 +29,12 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "adk/message-service/adk-message-service.h"
 
-#include <core/posix/signal.h>
 #include <unistd.h>
-#include <functional>
-#include <iostream>
-#include <map>
-#include <memory>
-#include <string>
-#include <thread>
-#include <tuple>
-#include "adk/ipc/servicefactory.h"
+
 #include "msgqueue.h"
+
+#include <sdbus-c++/sdbus-c++.h>
+
 using std::cout;
 using std::endl;
 using adk::msg::oneof_id_to_dbus_args;
@@ -47,6 +42,13 @@ using adk::msg::AdkMessage;
 
 namespace adk {
 namespace msg {
+
+/**
+ * Map to store handlers to be called when subscribed signal
+ * arrives on dbus
+ */
+std::unordered_map<std::string, MsgCallback_t> signalCallbackMap;
+
 /**
  * @class AdkIpcService
  * @brief Internal service class that implements the IPC.
@@ -55,6 +57,8 @@ class AdkIpcService : public ipc::Emitter, public ipc::Listener {
  public:
   /** shared pointer for ADK IPC service */
   typedef std::shared_ptr<AdkIpcService> Ptr;
+
+  typedef sdbus::Variant AdkVariant;
 
   /**
    * @brief Constructor for the IPC service
@@ -75,43 +79,40 @@ class AdkIpcService : public ipc::Emitter, public ipc::Listener {
   /**
    * @brief register a callback function for all messages on the dbus
    * @param callback Function pointer for the callback.
-   * @param[out] subscription_token Returned Subscription token for the
-   * listener callback. Used to unregister the callback from the IPC
+   * @param[out] subscription_token Dummy Subscription Token, not to be used
    * @return False if the callback could not be registered.
    */
   bool subscribe_ipc_msg(
       const MsgCallback_t& callback,
-      DBusAdkMessageSignal::SubscriptionToken* subscription_token);
+      SubscriptionToken* subscription_token);
 
   /**
    * @brief register a callback function for all message from a group.
    * @param[in] group Group name to subscribe the call back to.
    * @param callback Function pointer for the callback.
-   * @param[out] subscription_token Returned Subscription token for the
-   * listener callback. Used to unregister the callback from the IPC
+   * @param[out] subscription_token Dummy Subscription Token, not to be used
    * @return False if the callback could not be registered.
    */
   bool subscribe_ipc_msg(
       std::string group, const MsgCallback_t& callback,
-      DBusAdkMessageSignal::SubscriptionToken* subscription_token);
+      SubscriptionToken* subscription_token);
 
   /**
    * @brief register a callback function for a specific message on the IPC
    * @param[in] msg_index The AdkMessage case for the message to subscribe to.
    * @param callback Function pointer for the callback.
-   * @param[out] subscription_token Returned Subscription token for the
-   * listener callback. Used to unregister the callback from the IPC
+   * @param[out] subscription_token Dummy Subscription Token, not to be used
    * @return False if the callback could not be registered.
    */
   bool subscribe_ipc_msg(
       AdkMessage::AdkMsgCase msg_index, const MsgCallback_t& callback,
-      DBusAdkMessageSignal::SubscriptionToken* subscription_token);
+      SubscriptionToken* subscription_token);
 
  private:
-  bool StartServerService() override;
-  bool StartSignalListeners() override;
+    bool StartServerService() override;
+    bool StartSignalListeners() override;
 
-  /**
+   /**
    * @brief Send a message on the IPC using the three message arguments.
    * @param[in] arg0 The first argument (group name) of the adk IPC message.
    * @param[in] arg1 The second argument (message name) of the adk IPC
@@ -120,36 +121,41 @@ class AdkIpcService : public ipc::Emitter, public ipc::Listener {
    * IPC as a byte array variant with key "proto".
    * @return False if the message could not be sent.
    */
-  bool send_to_ipc(std::string arg0, std::string arg1, std::string arg2);
+    bool send_to_ipc(std::string arg0, std::string arg1, std::string arg2);
 };
 
-AdkIpcService::AdkIpcService(std::string emitter_name,
-                             std::string listener_name)
+
+AdkIpcService::AdkIpcService(std::string emitter_name, std::string listener_name)
     : ipc::Emitter(emitter_name), ipc::Listener(listener_name) {
+
   cout << "Adk Ipc Service service started" << endl;
 }
+
 
 AdkIpcService::~AdkIpcService() = default;
 
 bool AdkIpcService::StartServerService() {
-  return true;
+    return true;
 }
 
-bool AdkIpcService::StartSignalListeners() {
-  return true;
+
+bool AdkIpcService::StartSignalListeners(){
+    return true;
 }
+
 
 bool AdkIpcService::send_to_ipc(std::string arg0, std::string arg1,
                                 std::string arg2) {
+
   std::map<std::string, AdkVariant> variant_map;
 
-  std::vector<int8_t> data(arg2.begin(), arg2.end());
+  std::vector<uint8_t> data(arg2.begin(), arg2.end());
 
-  variant_map["proto"] = AdkVariant::encode<std::vector<int8_t>>(data);
+  AdkVariant variant_data(data);
 
-  auto proto_arg = std::make_tuple(arg0, arg1, variant_map);
+  variant_map["proto"] = variant_data;
 
-  if (!EmitMessageSignal(proto_arg)) {
+  if (!EmitMessageSignal(arg0, arg1, variant_map)) {
     // There has been an error while emitting this ADK signal.
     // For this example we just print out there has been an error.
     std::cout << "Error while emitting this Message signal" << std::endl;
@@ -157,6 +163,7 @@ bool AdkIpcService::send_to_ipc(std::string arg0, std::string arg1,
   }
   return true;
 }
+
 
 bool AdkIpcService::emit_ipc_msg(const AdkMessage& adk_message) {
   auto it = oneof_id_to_dbus_args.find(adk_message.adk_msg_case());
@@ -176,165 +183,190 @@ bool AdkIpcService::emit_ipc_msg(const AdkMessage& adk_message) {
   return send_to_ipc(it->second.group, it->second.name, payload);
 }
 
+
 bool AdkIpcService::subscribe_ipc_msg(
     const MsgCallback_t& callback,
-    DBusAdkMessageSignal::SubscriptionToken* subscription_token) {
-  cout << "AdkIpcService::subscribe_ipc_msg. This "
-          "Method is currently not supported"
-       << endl;
-  return true;
+    SubscriptionToken* subscription_token) {
+    cout << "AdkIpcService::subscribe_ipc_msg. This "
+          "Method is currently not supported" << endl;
+    return true;
 }
+
 
 bool AdkIpcService::subscribe_ipc_msg(
     std::string group, const MsgCallback_t& callback,
-    DBusAdkMessageSignal::SubscriptionToken* subscription_token) {
-  cout << "Subscribing to group: " << group << endl;
-  DBusMatchRuleArgs match1_arg{{0, group}};
-  *subscription_token = ListenMessageSignalWithArgs(
-      [this, callback](AdkMessageSignalPayload command) {
-        std::cout << "AdkMessage received: " << std::get<0>(command) << " "
-                  << std::get<1>(command) << " " << std::endl;
+    SubscriptionToken* subscription_token) {
 
-        std::map<std::string, AdkVariant> dbus_payload = std::get<2>(command);
+    for (auto mapEntry : oneof_id_to_dbus_args){
 
-        std::vector<int8_t> proto_array =
-            dbus_payload.find("proto")->second.as<std::vector<int8_t>>();
+        if (group.compare(mapEntry.second.group)==0){
 
-        std::string proto_string(proto_array.begin(), proto_array.end());
-        AdkMessage received_message;
+            cout << "Subscribing to one of group message : " << mapEntry.second.name << endl;
 
-        if (received_message.ParseFromString(proto_string)) {
-          received_message.CheckInitialized();
-          callback(received_message);
-        } else {
-          cout << "ERROR: could not parse message" << endl;
+            signalCallbackMap.insert({mapEntry.second.name,callback});
+            ListenMessageSignalWithArgs(
+              [this, callback, signalCallbackMap](AdkMessageSignalPayload command) {
+
+                std::string signal_subgroup = std::get<1>(command);
+                std::map<std::string, AdkVariant> dbus_payload = std::get<2>(command);
+
+                std::vector<uint8_t> proto_array =
+                    dbus_payload.find("proto")->second;
+
+                std::string proto_string(proto_array.begin(), proto_array.end());
+                AdkMessage received_message;
+
+                if (received_message.ParseFromString(proto_string)) {
+                  received_message.CheckInitialized();
+                  auto itr = signalCallbackMap.find(signal_subgroup);
+
+                    if(itr != signalCallbackMap.end()){
+                        std::cout << "Callback invoked for " << signal_subgroup <<std::endl;
+                        itr->second(received_message);
+                    }
+
+                } else {
+                  cout << "ERROR: could not parse message" << endl;
+                }
+              }, group, mapEntry.second.name
+            );
         }
-      },
-      match1_arg);
-  return true;
+    }
+
+    return true;
 }
+
 
 bool AdkIpcService::subscribe_ipc_msg(
     AdkMessage::AdkMsgCase msg_index, const MsgCallback_t& callback,
-    DBusAdkMessageSignal::SubscriptionToken* subscription_token) {
+    SubscriptionToken* subscription_token) {
   auto it = oneof_id_to_dbus_args.find(msg_index);
 
   // get the group and name for this message
   if (it == oneof_id_to_dbus_args.end()) {
     cout << "ERROR: unknown message type" << endl;
     return false;
-  } else {
-    cout << "Subscribing to group: " << it->second.group
-         << ", name: " << it->second.name << endl;
   }
-  DBusMatchRuleArgs match1_arg{{0, it->second.group}, {1, it->second.name}};
 
-  *subscription_token = ListenMessageSignalWithArgs(
-      [this, callback](AdkMessageSignalPayload command) {
-        std::cout << "AdkMessage received: " << std::get<0>(command) << " "
-                  << std::get<1>(command) << " " << std::endl;
+  signalCallbackMap.insert({it->second.name,callback});
+  ListenMessageSignalWithArgs(
+      [this, callback, signalCallbackMap](AdkMessageSignalPayload command) {
 
+        std::string signal_subgroup = std::get<1>(command);
         std::map<std::string, AdkVariant> dbus_payload = std::get<2>(command);
 
-        std::vector<int8_t> proto_array =
-            dbus_payload.find("proto")->second.as<std::vector<int8_t>>();
+        std::vector<uint8_t> proto_array =
+            dbus_payload.find("proto")->second;
 
         std::string proto_string(proto_array.begin(), proto_array.end());
         AdkMessage received_message;
 
         if (received_message.ParseFromString(proto_string)) {
           received_message.CheckInitialized();
-          callback(received_message);
+          auto itr = signalCallbackMap.find(signal_subgroup);
+
+            if(itr != signalCallbackMap.end()){
+                std::cout << "Invoking Callback for " << signal_subgroup <<std::endl;
+                itr->second(received_message);
+            }
         } else {
           cout << "ERROR: could not parse message" << endl;
         }
-      },
-      match1_arg);
+      }, it->second.group, it->second.name
+    );
 
   return true;
 }
 
+
 struct AdkMessageService::Private {
   explicit Private(std::string interface_name) : kBusName(interface_name) {}
 
-  std::vector<AdkIpcService::DBusAdkMessageSignal::SubscriptionToken>
-      subscription_list;
   const std::string kBusName;
   std::shared_ptr<AdkIpcService> adk_ipc_service_;
 };
 
+
 AdkMessageService::AdkMessageService(const std::string& interface_name)
-    : self_(new Private(interface_name)) {}
+    : self_(new Private(interface_name)) {
+
+}
+
 
 bool AdkMessageService::Initialise() {
   if (self_->kBusName.find("-") != std::string::npos) {
-    std::cerr << "ERROR: Interface must not contain \'-\'." << std::endl;
+    std::cerr << "ERROR: Interface must not contain /'-/'." << std::endl;
     return false;
   }
 
   std::string emitter_name =
       "com.qualcomm.qti.adk." + self_->kBusName + ".emitter";
+
   std::string listener_name =
       "com.qualcomm.qti.adk." + self_->kBusName + ".listener";
-  self_->adk_ipc_service_ =
-      adk::ipc::announce_service_on_bus_with_listener<adk::ipc::Service,
-                                                      AdkIpcService>(
-          emitter_name, listener_name);
-  if (self_->adk_ipc_service_ == nullptr) {
-    return false;
+
+  self_->adk_ipc_service_ = std::shared_ptr<AdkIpcService>(new AdkIpcService(emitter_name,listener_name));
+
+  if (!self_->adk_ipc_service_->adk::ipc::Emitter::LaunchConnection()) {
+      return false;
   }
 
   if (!self_->adk_ipc_service_->adk::ipc::Listener::LaunchConnection()) {
-    return false;
-  }
-  if (!self_->adk_ipc_service_->adk::ipc::Emitter::LaunchConnection()) {
-    return false;
+      return false;
   }
 
   return true;
 }
+
 
 bool AdkMessageService::Send(const AdkMessage& adk_message) {
-  return self_->adk_ipc_service_->emit_ipc_msg(adk_message);
+
+    return self_->adk_ipc_service_->emit_ipc_msg(adk_message);
 }
 
-bool AdkMessageService::Subscribe(const MsgCallback_t& callback,
-                                  SubscriptionToken* subscription_token) {
-  if (subscription_token == nullptr) {
-    SubscriptionToken dummy_token;
-    return self_->adk_ipc_service_->subscribe_ipc_msg(callback, &dummy_token);
-  }
-  return self_->adk_ipc_service_->subscribe_ipc_msg(callback,
+
+bool AdkMessageService::Subscribe(const MsgCallback_t &callback,
+                  SubscriptionToken *subscription_token){
+
+    if (subscription_token == nullptr) {
+        SubscriptionToken dummy_token;
+        return self_->adk_ipc_service_->subscribe_ipc_msg(callback, &dummy_token);
+    }
+    return self_->adk_ipc_service_->subscribe_ipc_msg(callback,
                                                     subscription_token);
 }
 
-bool AdkMessageService::Subscribe(std::string group,
-                                  const MsgCallback_t& callback,
-                                  SubscriptionToken* subscription_token) {
-  if (subscription_token == nullptr) {
-    SubscriptionToken dummy_token;
+
+bool AdkMessageService::Subscribe(std::string group, const MsgCallback_t &callback,
+                  SubscriptionToken *subscription_token){
+    if (subscription_token == nullptr) {
+        SubscriptionToken dummy_token;
+        cout << "Inside group Subscribe - Calling with dummy SubscriptionToken" <<endl;
+        return self_->adk_ipc_service_->subscribe_ipc_msg(group, callback,
+                                                         &dummy_token);
+    }
     return self_->adk_ipc_service_->subscribe_ipc_msg(group, callback,
-                                                      &dummy_token);
-  }
-  return self_->adk_ipc_service_->subscribe_ipc_msg(group, callback,
                                                     subscription_token);
 }
+
 
 bool AdkMessageService::Subscribe(AdkMessage::AdkMsgCase msg_index,
-                                  const MsgCallback_t& callback,
-                                  SubscriptionToken* subscription_token) {
-  if (subscription_token == nullptr) {
-    SubscriptionToken dummy_token;
-    return self_->adk_ipc_service_->subscribe_ipc_msg(msg_index, callback,
+                  const MsgCallback_t &callback,
+                  SubscriptionToken *subscription_token){
+
+    if (subscription_token == nullptr) {
+        SubscriptionToken dummy_token;
+        cout << "Inside msg_index Subscribe - Calling with dummy SubscriptionToken" <<endl;
+        return self_->adk_ipc_service_->subscribe_ipc_msg(msg_index, callback,
                                                       &dummy_token);
-  }
-  return self_->adk_ipc_service_->subscribe_ipc_msg(msg_index, callback,
+    }
+    return self_->adk_ipc_service_->subscribe_ipc_msg(msg_index, callback,
                                                     subscription_token);
 }
 
-bool AdkMessageService::Unsubscribe(SubscriptionToken subscription_token) {
-  self_->adk_ipc_service_->UnregisterMessageListener(subscription_token);
-  return true;
+
+bool AdkMessageService::Unsubscribe(SubscriptionToken subscription_token){
+    return true;
 }
 
 AdkMessageService::~AdkMessageService() = default;

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2018, The Linux Foundation. All rights reserved.
+Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -30,8 +30,13 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef MESSAGE_SERVICE_ADK_MESSAGE_SERVICE_H_
 #define MESSAGE_SERVICE_ADK_MESSAGE_SERVICE_H_
 
-#include <memory>
+#include <functional>
+#include <iostream>
+#include <map>
 #include <string>
+#include <tuple>
+#include <vector>
+
 #include "adk/ipc/serviceemitter.h"
 #include "adk/ipc/servicelistener.h"
 #include "adk/messages/messages.h"
@@ -44,8 +49,12 @@ namespace msg {
  * @brief Typedef for the message callback for the subscription methods
  */
 typedef std::function<void(AdkMessage &)> MsgCallback_t;
-typedef typename ipc::Listener::DBusAdkMessageSignal::SubscriptionToken
-    SubscriptionToken;
+/**
+ * Dummy Subscription Token so as to minimise impact on APIs structure
+ * due to introduction of sdbus-c++
+ */
+typedef int SubscriptionToken;
+
 /**
  * @class AdkMessageService
  * @brief Wrapper class for the IPC that allows the use of the protobuffer
@@ -71,6 +80,7 @@ class AdkMessageService {
   AdkMessageService(const AdkMessageService &) = delete;
   // Disallowing assignment operations
   AdkMessageService &operator=(const AdkMessageService &) = delete;
+
   /**
    * @brief InitialiseIPC() must be called after the AdkMessageService
    * construction before using any of the methods. Failure to do so may result
@@ -89,42 +99,40 @@ class AdkMessageService {
   /**
    * @brief register a callback function for all messages on the dbus
    * @param callback Function pointer for the callback.
-   * @param[out] handler_id Returned handler ID for the
-   * listener callback. Used to unregister the callback from the IPC
+   * @param[out] subscription_token Dummy Subscription Token, not to be used
    * @return False if the callback could not be registered.
    */
   virtual bool Subscribe(const MsgCallback_t &callback,
-                 SubscriptionToken *subscription_token = nullptr);
+                  SubscriptionToken *subscription_token = nullptr);
 
   /**
    * @brief register a callback function for all message from a group.
    * @param[in] group Group name to subscribe the call back to.
    * @param callback Function pointer for the callback.
-   * @param[out] handler_id Returned handler ID for the
-   * listener callback. Used to unregister the callback from the IPC
+   * @param[out] subscription_token Dummy Subscription Token, not to be used
    * @return False if the callback could not be registered.
    */
   virtual bool Subscribe(std::string group, const MsgCallback_t &callback,
-                 SubscriptionToken *subscription_token = nullptr);
+                  SubscriptionToken *subscription_token = nullptr);
 
   /**
    * @brief register a callback function for a specific message on the IPC
    * @param[in] msg_index The AdkMessage case for the message to subscribe to.
    * @param callback Function pointer for the callback.
-   * @param[out] handler_id Returned handler ID for the
-   * listener callback. Used to unregister the callback from the IPC
+   * @param[out] subscription_token Dummy Subscription Token, not to be used
    * @return False if the callback could not be registered.
    */
   virtual bool Subscribe(AdkMessage::AdkMsgCase msg_index,
-                 const MsgCallback_t &callback,
-                 SubscriptionToken *subscription_token = nullptr);
+                  const MsgCallback_t &callback,
+                  SubscriptionToken *subscription_token = nullptr);
 
   /**
-   * @brief Unregister a message subscription using the Handler ID for that
-   * subscription.
+   * @brief Dummy Function, always returns true
+   * Kept here so as to adhere to exiting adk-managers
+   * usage of adk-message-service
    * @param[in] handler_id The handler ID of the registered subscrition to
    * unregister.
-   * @return True if the callback was successfully unregistered.
+   * @return Always returns true
    */
   virtual bool Unsubscribe(SubscriptionToken subscription_token);
 };
