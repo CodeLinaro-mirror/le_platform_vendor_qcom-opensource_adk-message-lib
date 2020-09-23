@@ -2,7 +2,7 @@ cmake_minimum_required (VERSION 3.1)
 
 project(adk-message-service VERSION 0.1)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wl,--no-as-needed -lpthread ")
@@ -17,7 +17,7 @@ find_package(PkgConfig REQUIRED)
 find_package(Protobuf REQUIRED)
 
 pkg_check_modules(ADK_MESSAGES adk-messages REQUIRED)
-pkg_check_modules(DBUSCPP dbus-cpp>=5.0 REQUIRED)
+pkg_check_modules(SDBUSCPP sdbus-c++>=0.8 REQUIRED)
 pkg_check_modules(ADK_IPC adk-ipc REQUIRED)
 
 add_subdirectory(src)

@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.1)
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 project(adk-message-send)
 
 add_executable(${PROJECT_NAME} "main.cc" ${CMAKE_SOURCE_DIR}/src/adk-message-service.cc
@@ -12,6 +12,7 @@ target_link_libraries (
   ${ADK_MESSAGES_LDFLAGS}
   ${ADK_MESSAGE_SERVICE_LDFLAGS}
   ${PROTOBUF_LDFLAGS}
+  ${SDBUSCPP_LDFLAGS}
 )
 
 target_include_directories(
