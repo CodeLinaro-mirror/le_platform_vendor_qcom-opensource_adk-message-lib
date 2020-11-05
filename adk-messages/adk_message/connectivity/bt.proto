@@ -280,3 +280,125 @@ message BtState {
     optional int32     connected_count = 6;       /* count of number of remote BT devices connected */
 }
 
+/**
+ * BtHfpConnect - Establish Bluetooth HFP connection
+ * Connectivity manager shall establish Bluetooth HFP connection on receiving this message.
+ */
+message BtHfpConnect {
+    optional string address = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format.*/
+}
+
+/**
+ * BtHfpConnected - Bluetooth HFP connect status
+ * Connectivity manager shall send this message after establishing the Bluetooth HFP connection or when the connection is initiated by the peer device.
+ */
+message BtHfpConnected {
+    optional string address = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+/**
+ * BtHfpDisconnect - Disconnect Bluetooth HFP link
+ * Connectivity manager shall disconnect Bluetooth HFP link with the input address on receiving this message.
+ */
+message BtHfpDisconnect {
+    optional string address = 1;    /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+                                    /* Connectivity Manager will disconnect from the currently connected device if no address is provided.*/
+}
+
+/**
+ * BtHfpDisconnected - Bluetooth HFP disconnect status
+ * Connectivity manager shall send this message after the Bluetooth HFP link is disconnected either by the local device/remote device/link loss.
+ */
+message BtHfpDisconnected {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+}
+
+
+/**
+ * BtHfpAnswerVoiceCall - Bluetooth HFP answer voice call
+ * Connectivity manager shall answer the incoming call on receiving this message.
+*/
+message BtHfpAnswerVoiceCall {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpEndVoiceCall - Bluetooth HFP end voice call
+ * Connectivity manager shall hangup the active call on receiving this message.
+ */
+message BtHfpEndVoiceCall {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpVoiceCallEnded - Bluetooth HFP end voice call confirmation
+ * Connectivity manager shall send this message to confirm the ending of the ongoing call.
+ */
+message BtHfpVoiceCallEnded {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpDialNumber - Bluetooth HFP dial phone number
+ * Connectivity manager shall dial this number via VoiceCallMgr client on receiving this message.
+ */
+message BtHfpDialNumber {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpCLINumber - Bluetooth HFP calling line identification number
+ * Connectivity manager shall emit this message to advertise the calling number for the incoming voice call.
+ */
+message BtHfpCLINumber {
+    optional string phone_number = 1;   /* Phone number */
+}
+
+/**
+ * BtHfpVoiceCallDialling - Bluetooth HFP voice call dialing
+ * Connectivity manager shall send this message to indicate the dialing status of incoming or outgoing call.
+ */
+message BtHfpVoiceCallDialling {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpVoiceCallAlerting - Bluetooth HFP voice call alert
+ * Connectivity manager shall send this message to alert the status of the outgoing call.
+ */
+message BtHfpVoiceCallAlerting {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpVoiceCallActive - Bluetooth HFP voice call active
+ * Connectivity manager shall send this message to confirm the voice call connection.
+ */
+message BtHfpVoiceCallActive {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpVoiceCallIncoming - Bluetooth HFP voice call Incoming
+ * Connectivity manager shall send this message to indicate the status of the in progress voice call.
+ */
+message BtHfpVoiceCallIncoming {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
+
+/**
+ * BtHfpVoiceCallDisconnected - Bluetooth HFP voice call disconnected
+ * Connectivity manager shall sendhis message to indicate the disconnection of incoming or outgoing call.
+ */
+message BtHfpVoiceCallDisconnected {
+    optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+    optional string phone_number = 2;   /* Phone number */
+}
