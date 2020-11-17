@@ -170,6 +170,7 @@ message WifiStaVendorIEs {
 message WifiOnboarding {
     required string status       = 1; /* success/fail */
     optional bool   wps_enabled  = 2; /* Flag to indicate whether Onboard Soft-AP is enabled in WPS mode or not */
+    optional string wps_status   = 3; /* Flag to indicate wps status */
 }
 
 /**
