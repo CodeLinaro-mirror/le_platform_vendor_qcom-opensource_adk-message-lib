@@ -123,6 +123,7 @@ message AdkMessage {
     adk.msg.connectivity.BtHfpVoiceCallDisconnected connectivity_bt_hfp_voice_call_disconnected = 142;
     // adk.msg.connectivity.BtHfpVoiceCallHeld connectivity_bt_hfp_voice_call_held = 143;        // reserved
     // adk.msg.connectivity.BtHfpVoiceCallWaiting connectivity_bt_hfp_voice_call_waiting = 144;  // reserved
+    adk.msg.connectivity.BtProfileStatus connectivity_bt_profile_status = 145;
 
     // connectivity zigbee group messages
     adk.msg.connectivity.ZigbeeEnable connectivity_zigbee_enable = 150;
