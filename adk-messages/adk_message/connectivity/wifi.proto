@@ -250,9 +250,10 @@ message WifiMlanAPGetCredentialsStatus {
  * Connectivity manager shall start the MLAN onboarding (in Soundbar) while onboarding an unconfigured Surround speaker on receiving this message.
  */
 message WifiMlanOnboardingStart {
-    optional string ssid     = 1;  /* SSID of MLAN onboarding Soft-AP */
-    optional string password = 2;  /* Password of MLAN onboarding Soft-AP */
-    optional bool   wps      = 3;  /* Connect with a WPS enabled Soft-AP */
+    optional string ssid            = 1;  /* SSID of MLAN onboarding Soft-AP */
+    optional string password        = 2;  /* Password of MLAN onboarding Soft-AP */
+    optional bool   wps             = 3;  /* Connect with a WPS enabled Soft-AP */
+    optional int32  wps_timeout_sec = 4; /* WPS enable timeout in seconds (how long WPS is to be enabled ) */
 }
 
 /**
@@ -271,8 +272,8 @@ message WifiMlanOnboardingStarted {
  * Connectivity manager shall send this message with the MLAN onboarding (in Soundbar) status.
  */
 message WifiMlanOnboardingStatus {
-    required string status = 1;    /* success/fail */
-    optional string action = 2;    /* action when onboarding started */
+    required string status = 1;    /* Flag to indicate mlan wps onboarding status */
+    optional string action         = 2;    /* action when onboarding started */
 }
 
 /**
