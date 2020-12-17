@@ -402,3 +402,9 @@ message BtHfpVoiceCallDisconnected {
     optional string address = 1;   /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
     optional string phone_number = 2;   /* Phone number */
 }
+
+message BtProfileStatus {
+            required string address      = 1;     /* Peer Bluetooth device address in xx:xx:xx:xx:xx format */
+            required string status       = 2;     /* Connection Stauts of connected profile */
+            required string remote_role_uuid    = 3;     /* Provides the remote UUID for the connected profile(s) */
+}
