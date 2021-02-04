@@ -36,6 +36,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <string>
 #include <vector>
 #include <mutex>
+#include <time.h>
 
 #include "msgqueue.h"
 
@@ -339,7 +340,7 @@ bool AdkIpcService::subscribe_ipc_msg(
 struct AdkMessageService::Private {
   explicit Private(std::string interface_name) : kBusName(interface_name) {}
 
-  const std::string kBusName;
+  std::string kBusName;
   std::shared_ptr<AdkIpcService> adk_ipc_service_;
 };
 
@@ -354,6 +355,11 @@ bool AdkMessageService::Initialise() {
   if (self_->kBusName.find("-") != std::string::npos) {
     std::cerr << "ERROR: Interface must not contain /'-/'." << std::endl;
     return false;
+  }
+
+  if (self_->kBusName == "adk_message_monitor"){
+      srand(time(0));
+      self_->kBusName = self_->kBusName + std::to_string(rand());
   }
 
   std::string emitter_name =
