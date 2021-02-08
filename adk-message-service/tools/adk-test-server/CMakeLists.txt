@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.1)
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 project(adk-test-server)
 
 add_executable(${PROJECT_NAME} "main.cc" ${CMAKE_SOURCE_DIR}/src/adk-message-service.cc)
@@ -15,6 +15,7 @@ target_link_libraries (
   ${PROTOBUF_LDFLAGS}
   ${XMLRPC_LIBRARIES}
   ${XMLRPC_LDFLAGS}
+  ${SDBUSCPP_LDFLAGS}
 )
 
 target_include_directories(
