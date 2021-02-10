@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
+Copyright (c) 2018-2021, The Linux Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -30,12 +30,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef MESSAGE_SERVICE_ADK_MESSAGE_SERVICE_H_
 #define MESSAGE_SERVICE_ADK_MESSAGE_SERVICE_H_
 
-#include <functional>
-#include <iostream>
-#include <map>
 #include <string>
-#include <tuple>
-#include <vector>
+#include <chrono>
 
 #include "adk/ipc/serviceemitter.h"
 #include "adk/ipc/servicelistener.h"
@@ -126,15 +122,6 @@ class AdkMessageService {
                   const MsgCallback_t &callback,
                   SubscriptionToken *subscription_token = nullptr);
 
-  /**
-   * @brief Dummy Function, always returns true
-   * Kept here so as to adhere to exiting adk-managers
-   * usage of adk-message-service
-   * @param[in] handler_id The handler ID of the registered subscrition to
-   * unregister.
-   * @return Always returns true
-   */
-  virtual bool Unsubscribe(SubscriptionToken subscription_token);
 };
 
 }  // namespace msg
